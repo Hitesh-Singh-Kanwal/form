@@ -38,6 +38,10 @@
 
 /* Base font settings */
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
   body {
     font-family: "Iowan Old Style BT", Georgia, serif;
     font-size: 17px;
@@ -52,6 +56,14 @@
   
   h1, h2, h3, h4, h5, h6 {
     font-family: 'GT America Standard', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  a {
+    transition: color 0.2s ease;
+  }
+
+  p{
+    font-size: 17px;
   }
 }
 

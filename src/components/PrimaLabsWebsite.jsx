@@ -14,13 +14,13 @@ export default function PrimaLabsWebsite() {
 
       <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
 
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
-          <div className="flex justify-between items-center h-20">
+          <div className="flex justify-between items-center h-16">
 
             <div className="flex items-center">
 
-              <div className="text-xl font-light text-gray-900">
+              <div className="text-xl font-light text-gray-900 font-sans">
 
                 PrimaLabs<span className="text-orange-600">.AI</span>
 
@@ -32,13 +32,13 @@ export default function PrimaLabsWebsite() {
 
             {/* Desktop Navigation */}
 
-            <div className="hidden md:flex items-center space-x-12">
+            <div className="hidden md:flex items-center space-x-8">
 
-              <a href="#problem" className="text-gray-600 hover:text-gray-900 font-light">Problem</a>
+              <a href="#problem" className="text-gray-600 hover:text-gray-900 font-light transition-colors font-sans">Problem</a>
 
-              <a href="#solution" className="text-gray-600 hover:text-gray-900 font-light">Solution</a>
+              <a href="#solution" className="text-gray-600 hover:text-gray-900 font-light transition-colors font-sans">Solution</a>
 
-              <a href="#contact" className="text-orange-600 hover:text-orange-700 font-light">
+              <a href="#contact" className="text-orange-600 hover:text-orange-700 font-light transition-colors font-sans">
 
                 Contact
 
@@ -72,11 +72,11 @@ export default function PrimaLabsWebsite() {
 
             <div className="px-6 pt-2 pb-3 space-y-1">
 
-              <a href="#problem" className="block px-3 py-2 text-gray-600">Problem</a>
+              <a href="#problem" className="block px-3 py-2 text-gray-600 font-sans">Problem</a>
 
-              <a href="#solution" className="block px-3 py-2 text-gray-600">Solution</a>
+              <a href="#solution" className="block px-3 py-2 text-gray-600 font-sans">Solution</a>
 
-              <a href="#contact" className="block px-3 py-2 text-orange-600">Contact</a>
+              <a href="#contact" className="block px-3 py-2 text-orange-600 font-sans">Contact</a>
 
             </div>
 
@@ -88,17 +88,17 @@ export default function PrimaLabsWebsite() {
 
       {/* Hero Section */}
 
-      <section className="bg-white py-32 lg:py-40">
+      <section className="bg-white py-20 lg:py-24">
 
-        <div className="max-w-4xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
 
-          <h1 className="text-5xl lg:text-7xl font-light text-gray-900 mb-12 leading-tight tracking-tight">
+          <h1 className="text-3xl lg:text-5xl font-light text-gray-900 mb-8 leading-tight tracking-tight">
 
             Enterprise AI infrastructure wastes up to 60% of its potential through suboptimal configurations
 
           </h1>
 
-          <div className="space-y-8 text-lg lg:text-xl text-gray-600 font-light leading-relaxed">
+          <div className="space-y-5 text-base lg:text-lg text-gray-600 font-light leading-relaxed">
 
             <p>
 
@@ -114,7 +114,7 @@ export default function PrimaLabsWebsite() {
 
           </div>
 
-          <div className="mt-12">
+          <div className="mt-8">
 
             <a href="#contact" className="inline-flex items-center text-orange-600 hover:text-orange-700 text-lg font-light">
 
@@ -130,11 +130,11 @@ export default function PrimaLabsWebsite() {
 
       {/* The Hypothesis */}
 
-      <section id="problem" className="py-32 bg-gray-50">
+      <section id="problem" className="py-20 bg-gray-50">
 
-        <div className="max-w-4xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
 
-          <h2 className="text-sm uppercase tracking-wider text-orange-600 mb-8 font-light">
+          <h2 className="text-sm uppercase tracking-wider text-orange-600 mb-6 font-light">
 
             The Hypothesis
 
@@ -142,11 +142,11 @@ export default function PrimaLabsWebsite() {
 
          
 
-          <div className="space-y-12 text-lg text-gray-700 font-light leading-relaxed">
+          <div className="space-y-10 text-base text-gray-700 font-light leading-relaxed">
 
             <div>
 
-              <h3 className="text-3xl text-gray-900 mb-6 font-light">
+              <h3 className="text-2xl lg:text-3xl text-gray-900 mb-4 font-light">
 
                 GPU utilization across AI data centers averages just 60-70%. Over 75% of organizations report utilization below 70% even at peak load.
 
@@ -162,7 +162,7 @@ export default function PrimaLabsWebsite() {
 
             <div>
 
-              <h3 className="text-3xl text-gray-900 mb-6 font-light">
+              <h3 className="text-2xl lg:text-3xl text-gray-900 mb-4 font-light">
 
                 Manual tuning doesn't scale. Continuous optimization methods break on discrete choices. Hardware heterogeneity multiplies the problem.
 
@@ -176,9 +176,9 @@ export default function PrimaLabsWebsite() {
 
             </div>
 
-            <div className="border-l-2 border-orange-600 pl-8">
+            <div className="border-l-2 border-orange-600 pl-6 my-8">
 
-              <p className="text-xl text-gray-900 italic">
+              <p className="text-lg text-gray-900 italic">
 
                 Over 70% of AI configuration decisions are categorical or discrete. Batch sizes must be powers of 2. Quantization schemes are architectural choices. Parallelism strategies are discrete selections. This is not a continuous optimization problem with a few discrete variables—it is a discrete optimization problem with occasional continuous parameters.
 
@@ -188,7 +188,7 @@ export default function PrimaLabsWebsite() {
 
             <div>
 
-              <h3 className="text-3xl text-gray-900 mb-6 font-light">
+              <h3 className="text-2xl lg:text-3xl text-gray-900 mb-4 font-light">
 
                 The accelerator landscape has fragmented across NVIDIA, AMD, Intel, Google TPUs, and custom ASICs. Each platform has distinct memory hierarchies, interconnect topologies, and software stacks.
 
@@ -204,7 +204,7 @@ export default function PrimaLabsWebsite() {
 
             <div>
 
-              <h3 className="text-3xl text-gray-900 mb-6 font-light">
+              <h3 className="text-2xl lg:text-3xl text-gray-900 mb-4 font-light">
 
                 The critical gap: platform providers optimize execution on their hardware. Infrastructure startups optimize specific layers. But no one systematically searches the configuration space to determine which configuration to run in the first place.
 
@@ -220,7 +220,7 @@ export default function PrimaLabsWebsite() {
 
             <div>
 
-              <h3 className="text-3xl text-gray-900 mb-6 font-light">
+              <h3 className="text-2xl lg:text-3xl text-gray-900 mb-4 font-light">
 
                 Three years ago, expert heuristics sufficed. Today, Hugging Face hosts over one million models, and configuration spaces exceed 10⁹ combinations—far beyond human intuition.
 
@@ -242,11 +242,11 @@ export default function PrimaLabsWebsite() {
 
       {/* The Solution */}
 
-      <section id="solution" className="py-32 bg-white">
+      <section id="solution" className="py-20 bg-white">
 
-        <div className="max-w-4xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
 
-          <h2 className="text-sm uppercase tracking-wider text-orange-600 mb-8 font-light">
+          <h2 className="text-sm uppercase tracking-wider text-orange-600 mb-6 font-light">
 
             Hardware-in-the-Loop Optimization
 
@@ -254,11 +254,11 @@ export default function PrimaLabsWebsite() {
 
          
 
-          <div className="space-y-12 text-lg text-gray-700 font-light leading-relaxed">
+          <div className="space-y-10 text-base text-gray-700 font-light leading-relaxed">
 
             <div>
 
-              <h3 className="text-3xl text-gray-900 mb-6 font-light">
+              <h3 className="text-2xl lg:text-3xl text-gray-900 mb-4 font-light">
 
                 PrimaLabs provides discrete-native Bayesian optimization purpose-built for AI deployment configurations.
 
@@ -272,11 +272,11 @@ export default function PrimaLabsWebsite() {
 
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8 py-8">
+            <div className="grid md:grid-cols-3 gap-6 py-6">
 
               <div>
 
-                <div className="text-4xl text-gray-900 mb-2 font-light">10⁹+</div>
+                <div className="text-3xl text-gray-900 mb-2 font-light">10⁹+</div>
 
                 <p className="text-sm text-gray-600">configurations explored via intelligent Bayesian search</p>
 
@@ -284,7 +284,7 @@ export default function PrimaLabsWebsite() {
 
               <div>
 
-                <div className="text-4xl text-gray-900 mb-2 font-light">87%</div>
+                <div className="text-3xl text-gray-900 mb-2 font-light">87%</div>
 
                 <p className="text-sm text-gray-600">strong scaling efficiency validated at exascale</p>
 
@@ -292,7 +292,7 @@ export default function PrimaLabsWebsite() {
 
               <div>
 
-                <div className="text-4xl text-gray-900 mb-2 font-light">up to 60%</div>
+                <div className="text-3xl text-gray-900 mb-2 font-light">up to 60%</div>
 
                 <p className="text-sm text-gray-600">infrastructure cost reduction through optimization</p>
 
@@ -302,7 +302,7 @@ export default function PrimaLabsWebsite() {
 
             <div>
 
-              <h3 className="text-3xl text-gray-900 mb-6 font-light">
+              <h3 className="text-2xl lg:text-3xl text-gray-900 mb-4 font-light">
 
                 Multi-objective Pareto optimization reveals complete trade-off surfaces across accuracy, latency, throughput, cost, and memory.
 
@@ -318,7 +318,7 @@ export default function PrimaLabsWebsite() {
 
             <div>
 
-              <h3 className="text-3xl text-gray-900 mb-6 font-light">
+              <h3 className="text-2xl lg:text-3xl text-gray-900 mb-4 font-light">
 
                 Hardware-agnostic architecture enables optimization across NVIDIA, AMD, Intel, ARM without vendor lock-in.
 
@@ -334,7 +334,7 @@ export default function PrimaLabsWebsite() {
 
             <div>
 
-              <h3 className="text-3xl text-gray-900 mb-6 font-light">
+              <h3 className="text-2xl lg:text-3xl text-gray-900 mb-4 font-light">
 
                 Multi-fidelity optimization achieves 10-100x cost reduction through early stopping and transfer learning.
 
@@ -348,9 +348,9 @@ export default function PrimaLabsWebsite() {
 
             </div>
 
-            <div className="border-l-2 border-orange-600 pl-8">
+            <div className="border-l-2 border-orange-600 pl-6 my-8">
 
-              <p className="text-xl text-gray-900">
+              <p className="text-lg text-gray-900">
 
                 Battle-tested on the world's three major supercomputing facilities across Large Language Models, Graph Neural Networks for materials science, and Foundation Models for climate modeling. Validated at scales no commercial framework has achieved.
 
@@ -366,17 +366,17 @@ export default function PrimaLabsWebsite() {
 
       {/* Contact Section */}
 
-      <section id="contact" className="py-32 bg-gray-50">
+      <section id="contact" className="py-20 bg-gray-50">
 
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
 
-          <h2 className="text-4xl lg:text-6xl font-light text-gray-900 mb-8">
+          <h2 className="text-3xl lg:text-4xl font-light text-gray-900 mb-6">
 
             Let's talk about optimizing your AI infrastructure
 
           </h2>
 
-          <p className="text-xl text-gray-600 mb-12 font-light">
+          <p className="text-lg text-gray-600 mb-8 font-light">
 
             Reach out to discuss how Hardware-in-the-Loop optimization can reduce your infrastructure costs by up to 60%
 
@@ -400,9 +400,9 @@ export default function PrimaLabsWebsite() {
 
       {/* Footer */}
 
-      <footer className="bg-white py-16 border-t border-gray-100">
+      <footer className="bg-white py-12 border-t border-gray-100">
 
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
           <div className="flex flex-col md:flex-row justify-between items-center">
 
