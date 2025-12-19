@@ -5,7 +5,7 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 export default function PrimaLabsWebsite() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
+ 
   return (
 
     <div className="min-h-screen bg-white">
