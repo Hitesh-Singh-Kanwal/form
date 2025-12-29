@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   AlertTriangle,
   DollarSign,
@@ -394,12 +395,12 @@ const PrimaLabsWebsite = () => {
           </div>
 
           <div style={styles.footerLinks}>
-            <a href="#" style={styles.footerLink}>
+            <Link to="/privacy" style={styles.footerLink}>
               Privacy
-            </a>
-            <a href="#" style={styles.footerLink}>
+            </Link>
+            <Link to="/terms" style={styles.footerLink}>
               Terms
-            </a>
+            </Link>
             <a href="mailto:info@primalabs.ai" style={styles.footerLink}>
               info@primalabs.ai
             </a>
