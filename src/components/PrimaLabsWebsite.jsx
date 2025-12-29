@@ -105,8 +105,158 @@ const PrimaLabsWebsite = () => {
           .nav-links {
             display: none !important;
           }
-          .mobile-menu-btn {
-            display: block !important;
+          
+          /* Navigation */
+          nav > div {
+            padding: 0 1rem !important;
+          }
+          
+          .logo-image {
+            width: 100px !important;
+            height: 45px !important;
+          }
+          
+          .btn-primary-nav {
+            padding: 0.6rem 1rem !important;
+            font-size: 0.85rem !important;
+          }
+          
+          /* Hero Section */
+          .hero-section {
+            padding: 6rem 1rem 3rem !important;
+            min-height: auto !important;
+          }
+          
+          .hero-title {
+            font-size: 2rem !important;
+            margin-bottom: 1rem !important;
+          }
+          
+          .hero-description {
+            font-size: 1rem !important;
+            margin: 0 auto 2rem !important;
+            padding: 0 0.5rem !important;
+          }
+          
+          .hero-buttons {
+            flex-direction: column !important;
+            width: 100% !important;
+            padding: 0 1rem !important;
+            margin-bottom: 3rem !important;
+          }
+          
+          .hero-buttons button {
+            width: 100% !important;
+          }
+          
+          .hero-stats {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+            margin-top: 3rem !important;
+            padding-top: 2rem !important;
+          }
+          
+          /* Sections */
+          .section-container {
+            padding: 0 1rem !important;
+          }
+          
+          .section-title {
+            font-size: 1.75rem !important;
+          }
+          
+          .section-description {
+            font-size: 0.95rem !important;
+            padding: 0 0.5rem !important;
+          }
+          
+          .problem-section,
+          .solution-section,
+          .why-now-section,
+          .cta-section {
+            padding: 4rem 0 !important;
+          }
+          
+          .problem-highlight {
+            padding: 2rem 1.5rem !important;
+            margin-bottom: 2rem !important;
+          }
+          
+          .problem-value {
+            font-size: 3rem !important;
+          }
+          
+          .problem-grid,
+          .solution-features {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+          }
+          
+          .solution-flow {
+            padding: 2rem 1rem !important;
+            margin-bottom: 2rem !important;
+          }
+          
+          .flow-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+          }
+          
+          .flow-connector {
+            transform: rotate(90deg) !important;
+          }
+          
+          .timeline-header {
+            flex-direction: column !important;
+            gap: 1rem !important;
+          }
+          
+          .timeline-icon-wrapper {
+            gap: 1rem !important;
+            width: 100% !important;
+          }
+          
+          .timeline-number {
+            font-size: 2rem !important;
+          }
+          
+          .timeline-title {
+            font-size: 1.1rem !important;
+          }
+          
+          .cta-box {
+            padding: 2.5rem 1.5rem !important;
+            border-radius: 16px !important;
+          }
+          
+          .cta-title {
+            font-size: 1.75rem !important;
+          }
+          
+          .cta-description {
+            font-size: 0.95rem !important;
+            margin: 0 auto 2rem !important;
+          }
+          
+          .footer-container {
+            flex-direction: column !important;
+            padding: 0 1rem !important;
+            text-align: center !important;
+            gap: 1.5rem !important;
+          }
+          
+          .footer-links {
+            flex-direction: column !important;
+            gap: 1rem !important;
+          }
+          
+          .modal-content {
+            padding: 2rem 1.5rem !important;
+            margin: 1rem !important;
+          }
+          
+          .modal-title {
+            font-size: 1.5rem !important;
           }
         }
 
@@ -134,18 +284,15 @@ const PrimaLabsWebsite = () => {
       <nav style={styles.nav}>
         <div style={styles.navContainer}>
           <div style={styles.logoSection}>
-            <img src="/logo.png" alt="PrimaLabs" style={styles.logoImage} />
+            <img src="/logo.png" alt="PrimaLabs" className="logo-image" style={styles.logoImage} />
             {/* <span style={styles.logoText}>PrimaLabs</span> */}
           </div>
-          <button style={styles.btnPrimary}>Get Started</button>
-          <button className="mobile-menu-btn" style={styles.mobileMenuBtn}>
-            ☰
-          </button>
+          <button onClick={() => setIsModalOpen(true)} className="btn-primary-nav" style={styles.btnPrimary}>Get Started</button>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section style={styles.hero}>
+      <section className="hero-section" style={styles.hero}>
         <div style={styles.heroBg}></div>
         <div style={styles.heroDots}></div>
         <div style={styles.heroGlowLeft}></div>
@@ -157,19 +304,19 @@ const PrimaLabsWebsite = () => {
             <span> Hardware-in-the-Loop AI Optimization</span>
           </div>
 
-          <h1 style={styles.heroTitle}>
+          <h1 className="hero-title" style={styles.heroTitle}>
             Intelligent Platform for
             <br />
             <span style={styles.gradientText}>AI Optimization</span>
           </h1>
 
-          <p style={styles.heroDescription}>
+          <p className="hero-description" style={styles.heroDescription}>
             Our hardware-in-the-loop platform navigates billions of
             configurations to find the most efficient setup for your AI workload
             and infrastructure.
           </p>
 
-          <div style={styles.heroButtons}>
+          <div className="hero-buttons" style={styles.heroButtons}>
             <button style={styles.btnPrimary} onClick={() => setIsModalOpen(true)}>
               Request Demo
               <ArrowRight size={16} />
@@ -177,7 +324,7 @@ const PrimaLabsWebsite = () => {
             {/* <button style={styles.btnSecondary}>Learn More</button> */}
           </div>
 
-          <div style={styles.heroStats}>
+          <div className="hero-stats" style={styles.heroStats}>
             <StatItem icon="↗" value="87%" label="CPU Efficiency Achieved" />
             <StatItem icon="↗" value="10-100x" label="Faster Optimization" />
             <StatItem
@@ -190,22 +337,22 @@ const PrimaLabsWebsite = () => {
       </section>
 
       {/* Problem Section */}
-      <section id="problem" style={styles.problemSection}>
-        <div style={styles.sectionContainer}>
+      <section id="problem" className="problem-section" style={styles.problemSection}>
+        <div className="section-container" style={styles.sectionContainer}>
           <div style={styles.sectionHeader}>
             <div style={styles.sectionLabel}>THE PROBLEM</div>
-            <h2 style={styles.sectionTitle}>The AI Efficiency Crisis</h2>
-            <p style={styles.sectionDescription}>
+            <h2 className="section-title" style={styles.sectionTitle}>The AI Efficiency Crisis</h2>
+            <p className="section-description" style={styles.sectionDescription}>
               Current estimates put losses from inefficiency at $80B-140B
               annually, or 40-60% of all infrastructure
             </p>
           </div>
 
-          <div style={styles.problemHighlight}>
+          <div className="problem-highlight" style={styles.problemHighlight}>
             <div style={styles.problemIconLarge}>
               <AlertTriangle size={48} color="#ff6b35" strokeWidth={2} />
             </div>
-            <div style={styles.problemValue}>$223B</div>
+            <div className="problem-value" style={styles.problemValue}>$223B</div>
             <p style={styles.problemText}>
               AI market loses{" "}
               <span style={styles.highlight}>40-60% efficiency</span> due to
@@ -213,7 +360,7 @@ const PrimaLabsWebsite = () => {
             </p>
           </div>
 
-          <div style={styles.problemGrid}>
+          <div className="problem-grid" style={styles.problemGrid}>
             <ProblemCard
               icon={<Waves size={24} color="#ff6b35" />}
               title="Billions of Configurations"
@@ -234,28 +381,28 @@ const PrimaLabsWebsite = () => {
       </section>
 
       {/* Solution Section */}
-      <section id="solution" style={styles.solutionSection}>
-        <div style={styles.sectionContainer}>
+      <section id="solution" className="solution-section" style={styles.solutionSection}>
+        <div className="section-container" style={styles.sectionContainer}>
           <div style={styles.sectionHeader}>
             <div style={styles.sectionLabel}>THE SOLUTION</div>
-            <h2 style={styles.sectionTitle}>
+            <h2 className="section-title" style={styles.sectionTitle}>
               Hardware-in-the-Loop Intelligence
             </h2>
-            <p style={styles.sectionDescription}>
+            <p className="section-description" style={styles.sectionDescription}>
               Our platform closes the loop between prediction and actual
               performance, automatically converging on the most efficient
               configurations.
             </p>
           </div>
 
-          <div style={styles.solutionFlow}>
-            <div style={styles.flowGrid}>
+          <div className="solution-flow" style={styles.solutionFlow}>
+            <div className="flow-grid" style={styles.flowGrid}>
               <FlowItem
                 icon={<RefreshCw size={28} color="#ff6b35" />}
                 title="Hardware & Software"
                 subtitle="Input configurations"
               />
-              <div style={styles.flowConnector}>
+              <div className="flow-connector" style={styles.flowConnector}>
                 <ArrowRight size={24} color="#ff6b35" />
               </div>
               <FlowItem
@@ -263,7 +410,7 @@ const PrimaLabsWebsite = () => {
                 title="Learning Model"
                 subtitle="Intelligent navigation"
               />
-              <div style={styles.flowConnector}>
+              <div className="flow-connector" style={styles.flowConnector}>
                 <ArrowRight size={24} color="#ff6b35" />
               </div>
               <FlowItem
@@ -271,7 +418,7 @@ const PrimaLabsWebsite = () => {
                 title="AI Evaluation"
                 subtitle="Real-world testing"
               />
-              <div style={styles.flowConnector}>
+              <div className="flow-connector" style={styles.flowConnector}>
                 <ArrowRight size={24} color="#ff6b35" />
               </div>
               <FlowItem
@@ -283,7 +430,7 @@ const PrimaLabsWebsite = () => {
             </div>
           </div>
 
-          <div style={styles.solutionFeatures}>
+          <div className="solution-features" style={styles.solutionFeatures}>
             <FeatureCard
               icon={<RefreshCw size={24} color="#ff6b35" />}
               title="Discrete-Native Math"
@@ -314,12 +461,12 @@ const PrimaLabsWebsite = () => {
       </section>
 
       {/* Why Now Section */}
-      <section id="why-now" style={styles.whyNowSection}>
-        <div style={styles.sectionContainer}>
+      <section id="why-now" className="why-now-section" style={styles.whyNowSection}>
+        <div className="section-container" style={styles.sectionContainer}>
           <div style={styles.sectionHeader}>
             <div style={styles.sectionLabel}>WHY NOW</div>
-            <h2 style={styles.sectionTitle}>The Perfect Storm</h2>
-            <p style={styles.sectionDescription}>
+            <h2 className="section-title" style={styles.sectionTitle}>The Perfect Storm</h2>
+            <p className="section-description" style={styles.sectionDescription}>
               Three forces are converging to create an unprecedented
               opportunity.
             </p>
@@ -354,12 +501,12 @@ const PrimaLabsWebsite = () => {
       </section>
 
       {/* CTA Section */}
-      <section style={styles.ctaSection}>
-        <div style={styles.sectionContainer}>
-          <div style={styles.ctaBox}>
+      <section className="cta-section" style={styles.ctaSection}>
+        <div className="section-container" style={styles.sectionContainer}>
+          <div className="cta-box" style={styles.ctaBox}>
             <div style={styles.ctaGlow}></div>
             <div style={styles.ctaContent}>
-              <h2 style={styles.ctaTitle}>
+              <h2 className="cta-title" style={styles.ctaTitle}>
                 Ready to Optimize Your{" "}
                 <span style={styles.gradientText}>
                   AI
@@ -367,7 +514,7 @@ const PrimaLabsWebsite = () => {
                   Infrastructure?
                 </span>
               </h2>
-              <p style={styles.ctaDescription}>
+              <p className="cta-description" style={styles.ctaDescription}>
                 Join leading enterprises in achieving up to 87% GPU efficiency
                 and millions in annual savings.
               </p>
@@ -376,10 +523,10 @@ const PrimaLabsWebsite = () => {
                   Request Demo
                   <ArrowRight size={16} />
                 </button>
-                <button style={styles.btnSecondary}>
+                {/* <button style={styles.btnSecondary}>
                   <Mail size={16} />
                   Contact Sales
-                </button>
+                </button> */}
               </div>
             </div>
           </div>
@@ -388,13 +535,13 @@ const PrimaLabsWebsite = () => {
 
       {/* Footer */}
       <footer style={styles.footer}>
-        <div style={styles.footerContainer}>
+        <div className="footer-container" style={styles.footerContainer}>
           <div style={styles.logoSection}>
             <img src="/logo.png" alt="PrimaLabs" style={styles.logoImage} />
             {/* <span style={styles.logoText}>PrimaLabs</span> */}
           </div>
 
-          <div style={styles.footerLinks}>
+          <div className="footer-links" style={styles.footerLinks}>
             <Link to="/privacy" style={styles.footerLink}>
               Privacy
             </Link>
@@ -415,7 +562,7 @@ const PrimaLabsWebsite = () => {
       {/* Request Demo Modal */}
       {isModalOpen && (
         <div style={styles.modalOverlay} onClick={() => setIsModalOpen(false)}>
-          <div style={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+          <div className="modal-content" style={styles.modalContent} onClick={(e) => e.stopPropagation()}>
             <button
               className="modal-close-btn"
               style={styles.modalCloseBtn}
@@ -423,7 +570,7 @@ const PrimaLabsWebsite = () => {
             >
               <X size={24} />
             </button>
-            <h2 style={styles.modalTitle}>Request a Demo</h2>
+            <h2 className="modal-title" style={styles.modalTitle}>Request a Demo</h2>
             <p style={styles.modalDescription}>
               Fill out the form below and we'll get back to you shortly.
             </p>
@@ -534,15 +681,15 @@ const FeatureCard = ({ icon, title, description }) => (
 );
 
 // Component: TimelineItem
-const TimelineItem = ({ number, icon, title, description }) => (
+  const TimelineItem = ({ number, icon, title, description }) => (
   <div className="animate-on-scroll" style={styles.timelineItem}>
-    <div style={styles.timelineHeader}>
-      <div style={styles.timelineIconWrapper}>
+    <div className="timeline-header" style={styles.timelineHeader}>
+      <div className="timeline-icon-wrapper" style={styles.timelineIconWrapper}>
         <div style={styles.timelineIcon}>{icon}</div>
-        <span style={styles.timelineNumber}>{number}</span>
+        <span className="timeline-number" style={styles.timelineNumber}>{number}</span>
       </div>
       <div style={styles.timelineContent}>
-        <h3 style={styles.timelineTitle}>{title}</h3>
+        <h3 className="timeline-title" style={styles.timelineTitle}>{title}</h3>
         <p style={styles.timelineDescription}>{description}</p>
       </div>
     </div>
@@ -632,14 +779,6 @@ const styles = {
     display: "inline-flex",
     alignItems: "center",
     gap: "0.5rem",
-  },
-  mobileMenuBtn: {
-    display: "none",
-    background: "none",
-    border: "none",
-    color: "#ffffff",
-    fontSize: "1.5rem",
-    cursor: "pointer",
   },
 
   // Hero Section
