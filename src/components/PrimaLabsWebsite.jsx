@@ -192,6 +192,15 @@ const PrimaLabsWebsite = () => {
         .logo img {
           height: 32px;
           width: auto;
+          transition: filter 0.3s ease;
+        }
+
+        .dark-mode .logo img {
+          filter: none;
+        }
+
+        .light-mode .logo img {
+          filter: brightness(0) invert(0);
         }
 
         .logo span {
