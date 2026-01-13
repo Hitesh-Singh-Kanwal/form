@@ -110,6 +110,7 @@ const PrimaLabsWebsite = () => {
           margin: 0;
           padding: 0;
           box-sizing: border-box;
+          font-family: 'Chakra Petch', -apple-system, sans-serif;
         }
 
         html {
@@ -123,6 +124,10 @@ const PrimaLabsWebsite = () => {
           line-height: 1.6;
           overflow-x: hidden;
           -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+          font-family: 'Chakra Petch', -apple-system, sans-serif;
         }
 
         .mono {
@@ -910,7 +915,7 @@ const PrimaLabsWebsite = () => {
           padding: 0.75rem 1rem;
           color: var(--text);
           font-size: 0.95rem;
-          font-family: 'Chakra Petch', sans-serif;
+          font-family: 'Chakra Petch', -apple-system, sans-serif;
           outline: none;
           transition: all 0.2s;
         }
