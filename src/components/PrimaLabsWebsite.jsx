@@ -1,28 +1,21 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  AlertTriangle,
-  DollarSign,
-  TrendingUp,
-  Lock,
-  RefreshCw,
-  BarChart3,
-  Zap,
-  Scale,
-  ArrowDown,
-  Building2,
-  Users,
   ArrowRight,
-  Mail,
-  Award,
-  Waves,
-  Cpu,
   X,
+  Clock,
+  Hash,
+  DollarSign,
+  Building2,
+  Zap,
+  Rocket,
+  Moon,
+  Sun,
 } from "lucide-react";
 
 const PrimaLabsWebsite = () => {
-  const observerRef = useRef(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -30,568 +23,1324 @@ const PrimaLabsWebsite = () => {
   });
 
   useEffect(() => {
-    // Smooth scrolling for anchor links
-    const handleClick = (e) => {
-      const href = e.target.closest("a")?.getAttribute("href");
-      if (href?.startsWith("#")) {
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener("click", (e) => {
         e.preventDefault();
-        const target = document.querySelector(href);
+        const target = document.querySelector(a.getAttribute("href"));
         if (target) {
-          target.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
+          target.scrollIntoView({ behavior: "smooth" });
         }
-      }
-    };
+      });
+    });
 
-    document.addEventListener("click", handleClick);
-
-    // Intersection Observer for scroll animations
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: "0px 0px -100px 0px",
-    };
-
-    observerRef.current = new IntersectionObserver((entries) => {
+    // Animate on scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.style.opacity = "1";
           entry.target.style.transform = "translateY(0)";
         }
       });
-    }, observerOptions);
+      },
+      { threshold: 0.1 }
+    );
 
-    const elements = document.querySelectorAll(".animate-on-scroll");
-    elements.forEach((el) => {
+    document
+      .querySelectorAll(".problem-card, .result-card, .proof-card")
+      .forEach((el) => {
       el.style.opacity = "0";
-      el.style.transform = "translateY(30px)";
-      el.style.transition = "opacity 0.6s ease-out, transform 0.6s ease-out";
-      observerRef.current.observe(el);
+        el.style.transform = "translateY(20px)";
+        el.style.transition = "opacity 0.5s, transform 0.5s";
+        observer.observe(el);
     });
 
     return () => {
-      document.removeEventListener("click", handleClick);
-      if (observerRef.current) {
-        observerRef.current.disconnect();
-      }
+      observer.disconnect();
     };
   }, []);
 
+  useEffect(() => {
+    // Apply theme class to body
+    if (isDarkMode) {
+      document.body.classList.add('dark-mode');
+      document.body.classList.remove('light-mode');
+    } else {
+      document.body.classList.add('light-mode');
+      document.body.classList.remove('dark-mode');
+    }
+  }, [isDarkMode]);
+
   return (
-    <div style={styles.app}>
+    <div className={isDarkMode ? 'dark-mode' : 'light-mode'}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        :root {
+          --accent: #f97316;
+          --accent-hover: #ea580c;
+        }
+
+        .dark-mode {
+          --bg: #09090b;
+          --bg-elevated: #111113;
+          --bg-card: #18181b;
+          --accent-subtle: rgba(249, 115, 22, 0.1);
+          --accent-glow: rgba(249, 115, 22, 0.15);
+          --text: #fafafa;
+          --text-secondary: #a1a1aa;
+          --text-muted: #71717a;
+          --border: rgba(255, 255, 255, 0.08);
+          --border-hover: rgba(249, 115, 22, 0.4);
+        }
+
+        .light-mode {
+          --bg: #fafafa;
+          --bg-elevated: #f5f5f5;
+          --bg-card: #ffffff;
+          --accent-subtle: rgba(249, 115, 22, 0.1);
+          --accent-glow: rgba(249, 115, 22, 0.15);
+          --text: #09090b;
+          --text-secondary: #52525b;
+          --text-muted: #a1a1aa;
+          --border: rgba(0, 0, 0, 0.08);
+          --border-hover: rgba(249, 115, 22, 0.4);
+        }
         
         * {
           margin: 0;
           padding: 0;
           box-sizing: border-box;
         }
-        
-        body {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-          background: #0a0a0a;
-          color: #ffffff;
-          line-height: 1.6;
-          overflow-x: hidden;
-        }
-        
+
         html {
           scroll-behavior: smooth;
         }
+        
+        body {
+          font-family: 'Chakra Petch', -apple-system, sans-serif;
+          background: var(--bg);
+          color: var(--text);
+          line-height: 1.6;
+          overflow-x: hidden;
+          -webkit-font-smoothing: antialiased;
+        }
 
-        @media (max-width: 768px) {
+        .mono {
+          font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Navigation */
+        nav {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          z-index: 100;
+          padding: 1rem 2rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          backdrop-filter: blur(20px);
+          border-bottom: 1px solid var(--border);
+          transition: background 0.3s ease;
+        }
+
+        .dark-mode nav {
+          background: rgba(9, 9, 11, 0.8);
+        }
+
+        .light-mode nav {
+          background: rgba(250, 250, 250, 0.8);
+        }
+
+        .nav-right {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+        }
+
+        .theme-toggle {
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          padding: 0.5rem;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s;
+          color: var(--text);
+        }
+
+        .theme-toggle:hover {
+          border-color: var(--border-hover);
+          background: var(--bg-elevated);
+        }
+
+        .logo {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          text-decoration: none;
+        }
+
+        .logo img {
+          height: 32px;
+          width: auto;
+        }
+
+        .logo span {
+          font-weight: 700;
+          font-size: 1.1rem;
+          color: var(--text);
+        }
+
           .nav-links {
-            display: none !important;
-          }
-          
-          /* Navigation */
-          nav > div {
-            padding: 0 1rem !important;
-          }
-          
-          .logo-image {
-            width: 100px !important;
-            height: 45px !important;
-          }
-          
-          .btn-primary-nav {
-            padding: 0.6rem 1rem !important;
-            font-size: 0.85rem !important;
-          }
-          
-          /* Hero Section */
-          .hero-section {
-            padding: 6rem 1rem 3rem !important;
-            min-height: auto !important;
-          }
-          
-          .hero-title {
-            font-size: 2rem !important;
-            margin-bottom: 1rem !important;
-          }
-          
-          .hero-description {
-            font-size: 1rem !important;
-            margin: 0 auto 2rem !important;
-            padding: 0 0.5rem !important;
-          }
-          
-          .hero-buttons {
-            flex-direction: column !important;
-            width: 100% !important;
-            padding: 0 1rem !important;
-            margin-bottom: 3rem !important;
-          }
-          
-          .hero-buttons button {
-            width: 100% !important;
-          }
-          
-          .hero-stats {
-            grid-template-columns: 1fr !important;
-            gap: 1.5rem !important;
-            margin-top: 3rem !important;
-            padding-top: 2rem !important;
+          display: flex;
+          gap: 2rem;
+          list-style: none;
+        }
+
+        .nav-links a {
+          color: var(--text-secondary);
+          text-decoration: none;
+          font-size: 0.875rem;
+          font-weight: 500;
+          transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+          color: var(--text);
+        }
+
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.625rem 1.25rem;
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 0.875rem;
+          text-decoration: none;
+          transition: all 0.2s;
+          cursor: pointer;
+          border: none;
+        }
+
+        .btn-primary {
+          background: var(--accent);
+          color: white;
+        }
+
+        .btn-primary:hover {
+          background: var(--accent-hover);
+          transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+          background: transparent;
+          color: var(--text);
+          border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+          border-color: var(--text-muted);
+        }
+
+        .btn-large {
+          padding: 0.875rem 1.75rem;
+          font-size: 0.95rem;
+        }
+
+        /* Hero */
+        .hero {
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          padding: 8rem 2rem 6rem;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .hero-bg {
+          position: absolute;
+          inset: 0;
+          background: 
+            radial-gradient(ellipse 80% 50% at 50% 0%, var(--accent-glow), transparent 70%),
+            radial-gradient(circle at 20% 80%, rgba(249, 115, 22, 0.05), transparent 40%),
+            radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.05), transparent 40%);
+          pointer-events: none;
+        }
+
+        .hero-content {
+          position: relative;
+          z-index: 2;
+          max-width: 900px;
+        }
+
+        .hero-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          padding: 0.5rem 1rem;
+          border-radius: 100px;
+          font-size: 0.8rem;
+          color: var(--text-secondary);
+          margin-bottom: 1.5rem;
+        }
+
+        .hero-eyebrow .pulse {
+          width: 8px;
+          height: 8px;
+          background: var(--accent);
+          border-radius: 50%;
+          animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.4; }
+        }
+
+        .hero h1 {
+          font-size: clamp(2.5rem, 7vw, 4.5rem);
+          font-weight: 800;
+          line-height: 1.05;
+          letter-spacing: -0.04em;
+          margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .gradient {
+          background: linear-gradient(135deg, var(--accent) 0%, #fdba74 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        .hero-sub {
+          font-size: 1.25rem;
+          color: var(--text-secondary);
+          max-width: 650px;
+          margin: 0 auto 2.5rem;
+          line-height: 1.6;
+        }
+
+        .hero-actions {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        /* Stats strip */
+        .stats-strip {
+          display: flex;
+          justify-content: center;
+          gap: 4rem;
+          margin-top: 5rem;
+          padding-top: 3rem;
+          border-top: 1px solid var(--border);
+        }
+
+        .stat {
+          text-align: center;
+        }
+
+        .stat-value {
+          font-size: 2.5rem;
+          font-weight: 800;
+          color: var(--accent);
+          letter-spacing: -0.02em;
+        }
+
+        .stat-label {
+          font-size: 0.85rem;
+          color: var(--text-muted);
+          margin-top: 0.25rem;
           }
           
           /* Sections */
-          .section-container {
-            padding: 0 1rem !important;
+        .section {
+          padding: 7rem 2rem;
+        }
+
+        .section-dark {
+          background: var(--bg-elevated);
+        }
+
+        .container {
+          max-width: 1100px;
+          margin: 0 auto;
+        }
+
+        .section-header {
+          text-align: center;
+          margin-bottom: 4rem;
+        }
+
+        .section-label {
+          font-size: 0.75rem;
+          font-weight: 600;
+          color: var(--accent);
+          text-transform: uppercase;
+          letter-spacing: 0.12em;
+          margin-bottom: 0.75rem;
           }
           
           .section-title {
-            font-size: 1.75rem !important;
-          }
-          
-          .section-description {
-            font-size: 0.95rem !important;
-            padding: 0 0.5rem !important;
-          }
-          
-          .problem-section,
-          .solution-section,
-          .why-now-section,
-          .cta-section {
-            padding: 4rem 0 !important;
-          }
-          
-          .problem-highlight {
-            padding: 2rem 1.5rem !important;
-            margin-bottom: 2rem !important;
-          }
-          
-          .problem-value {
-            font-size: 3rem !important;
-          }
-          
-          .problem-grid,
-          .solution-features {
-            grid-template-columns: 1fr !important;
-            gap: 1rem !important;
-          }
-          
-          .solution-flow {
-            padding: 2rem 1rem !important;
-            margin-bottom: 2rem !important;
-          }
-          
-          .flow-grid {
-            grid-template-columns: 1fr !important;
-            gap: 1.5rem !important;
-          }
-          
-          .flow-connector {
-            transform: rotate(90deg) !important;
-          }
-          
-          .timeline-header {
-            flex-direction: column !important;
-            gap: 1rem !important;
-          }
-          
-          .timeline-icon-wrapper {
-            gap: 1rem !important;
-            width: 100% !important;
-          }
-          
-          .timeline-number {
-            font-size: 2rem !important;
-          }
-          
-          .timeline-title {
-            font-size: 1.1rem !important;
-          }
-          
-          .cta-box {
-            padding: 2.5rem 1.5rem !important;
-            border-radius: 16px !important;
-          }
-          
-          .cta-title {
-            font-size: 1.75rem !important;
-          }
-          
-          .cta-description {
-            font-size: 0.95rem !important;
-            margin: 0 auto 2rem !important;
-          }
-          
-          .footer-container {
-            flex-direction: column !important;
-            padding: 0 1rem !important;
-            text-align: center !important;
-            gap: 1.5rem !important;
-          }
-          
-          .footer-links {
-            flex-direction: column !important;
-            gap: 1rem !important;
-          }
-          
-          .modal-content {
-            padding: 2rem 1.5rem !important;
-            margin: 1rem !important;
-          }
-          
-          .modal-title {
-            font-size: 1.5rem !important;
-          }
+          font-size: clamp(1.75rem, 4vw, 2.5rem);
+          font-weight: 800;
+          letter-spacing: -0.03em;
+          margin-bottom: 1rem;
         }
 
-        .modal-close-btn:hover {
-          background: rgba(255, 255, 255, 0.1) !important;
-          color: #ffffff !important;
+        .section-desc {
+          font-size: 1.05rem;
+          color: var(--text-secondary);
+          max-width: 600px;
+          margin: 0 auto;
+        }
+
+        /* Problem Section */
+        .problem-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 1.5rem;
+        }
+
+        .problem-card {
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 2rem;
+          transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+          border-color: var(--border-hover);
+          transform: translateY(-4px);
+        }
+
+
+        .problem-card h3 {
+          font-size: 1.125rem;
+          font-weight: 700;
+          margin-bottom: 0.5rem;
+        }
+
+        .problem-card p {
+          font-size: 0.925rem;
+          color: var(--text-secondary);
+          line-height: 1.6;
+        }
+
+        .problem-metric {
+          margin-top: 1.5rem;
+          padding-top: 1.25rem;
+          border-top: 1px solid var(--border);
+        }
+
+        .problem-metric-value {
+          font-size: 1.75rem;
+          font-weight: 800;
+          color: var(--accent);
+        }
+
+        .problem-metric-label {
+          font-size: 0.8rem;
+          color: var(--text-muted);
+        }
+
+        /* Quote */
+        .quote-block {
+          max-width: 700px;
+          margin: 4rem auto 0;
+          padding: 1.5rem 2rem;
+          background: var(--bg-card);
+          border-left: 3px solid var(--accent);
+          border-radius: 0 12px 12px 0;
+        }
+
+        .quote-block p {
+          font-size: 1.05rem;
+          font-style: italic;
+          color: var(--text-secondary);
+          line-height: 1.7;
+        }
+
+        .quote-block cite {
+          display: block;
+          margin-top: 0.75rem;
+          font-size: 0.85rem;
+          color: var(--text-muted);
+          font-style: normal;
+        }
+
+        /* Solution Section */
+        .solution-layout {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: center;
+        }
+
+        .solution-content h2 {
+          font-size: clamp(1.5rem, 3vw, 2rem);
+          font-weight: 800;
+          letter-spacing: -0.02em;
+          margin-bottom: 1rem;
+        }
+
+        .solution-content > p {
+          color: var(--text-secondary);
+          font-size: 1rem;
+          line-height: 1.7;
+          margin-bottom: 2rem;
+        }
+
+        .feature-list {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .feature-item {
+          display: flex;
+          gap: 0.75rem;
+          align-items: flex-start;
+        }
+
+        .feature-check {
+          width: 20px;
+          height: 20px;
+          background: var(--accent-subtle);
+          border: 1px solid var(--accent);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+
+        .feature-check svg {
+          width: 10px;
+          height: 10px;
+          stroke: var(--accent);
+          stroke-width: 3;
+        }
+
+        .feature-item p {
+          font-size: 0.95rem;
+          color: var(--text-secondary);
+        }
+
+        .feature-item strong {
+          color: var(--text);
+        }
+
+        /* Visual diagram */
+        .solution-visual {
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 20px;
+          padding: 2rem;
+          position: relative;
+        }
+
+        .loop-diagram {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .loop-step {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          background: var(--bg-elevated);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 1rem 1.25rem;
+          transition: all 0.3s;
+        }
+
+        .loop-step:hover {
+          border-color: var(--border-hover);
+        }
+
+        .loop-step.active {
+          border-color: var(--accent);
+          background: var(--accent-subtle);
+        }
+
+        .loop-num {
+          width: 28px;
+          height: 28px;
+          background: var(--bg);
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: var(--accent);
+          flex-shrink: 0;
+        }
+
+        .loop-text {
+          flex: 1;
+        }
+
+        .loop-text strong {
+          display: block;
+          font-size: 0.9rem;
+          margin-bottom: 0.15rem;
+        }
+
+        .loop-text span {
+          font-size: 0.75rem;
+          color: var(--text-muted);
+        }
+
+        .loop-arrow {
+          text-align: center;
+          color: var(--accent);
+          font-size: 1.25rem;
+          opacity: 0.5;
+        }
+
+        .loop-badge {
+          text-align: center;
+          margin-top: 1rem;
+          padding-top: 1rem;
+          border-top: 1px solid var(--border);
+        }
+
+        .loop-badge span {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: var(--accent-subtle);
+          border: 1px solid var(--accent);
+          color: var(--accent);
+          padding: 0.5rem 1rem;
+          border-radius: 100px;
+          font-size: 0.8rem;
+          font-weight: 600;
+        }
+
+        /* Why Section - Moats as results */
+        .results-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.5rem;
+        }
+
+        .result-card {
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 2rem;
+          text-align: center;
+          transition: all 0.3s;
+        }
+
+        .result-card:hover {
+          border-color: var(--border-hover);
+          transform: translateY(-4px);
+        }
+
+
+        .result-value {
+          font-size: 2rem;
+          font-weight: 800;
+          color: var(--accent);
+        }
+
+        .result-card h3 {
+          font-size: 1rem;
+          font-weight: 700;
+          margin: 0.5rem 0;
+        }
+
+        .result-card p {
+          font-size: 0.875rem;
+          color: var(--text-secondary);
+          line-height: 1.5;
+        }
+
+        /* Proof Section */
+        .proof-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.5rem;
+        }
+
+        .proof-card {
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 2rem;
+        }
+
+        .proof-card h3 {
+          font-size: 1rem;
+          font-weight: 700;
+          margin-bottom: 1.25rem;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        .proof-card h3::before {
+          content: '';
+          width: 4px;
+          height: 18px;
+          background: var(--accent);
+          border-radius: 2px;
+        }
+
+        .proof-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .proof-item {
+          font-size: 0.9rem;
+          color: var(--text-secondary);
+          line-height: 1.5;
+          padding-left: 1.25rem;
+          position: relative;
+        }
+
+        .proof-item::before {
+          content: '→';
+          position: absolute;
+          left: 0;
+          color: var(--accent);
+        }
+
+        .proof-item strong {
+          color: var(--accent);
+        }
+
+        /* CTA */
+        .cta {
+          padding: 8rem 2rem;
+          text-align: center;
+          position: relative;
+        }
+
+        .cta-bg {
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(ellipse at center, var(--accent-glow), transparent 70%);
+          pointer-events: none;
+        }
+
+        .cta-content {
+          position: relative;
+          z-index: 2;
+          max-width: 600px;
+          margin: 0 auto;
+        }
+
+        .cta h2 {
+          font-size: clamp(1.75rem, 4vw, 2.5rem);
+          font-weight: 800;
+          letter-spacing: -0.03em;
+          margin-bottom: 1rem;
+        }
+
+        .cta p {
+          font-size: 1.1rem;
+          color: var(--text-secondary);
+          margin-bottom: 2rem;
+        }
+
+        .cta-actions {
+          display: flex;
+          gap: 1rem;
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+          background: var(--bg-elevated);
+          border-top: 1px solid var(--border);
+          padding: 2rem;
+        }
+
+        .footer-content {
+          max-width: 1100px;
+          margin: 0 auto;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .footer-links {
+          display: flex;
+          gap: 1.5rem;
+        }
+
+        .footer-links a {
+          color: var(--text-muted);
+          text-decoration: none;
+          font-size: 0.85rem;
+          transition: color 0.3s;
+          font-weight: 500;
+        }
+
+        .footer-links a:hover {
+          color: var(--text);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          backdrop-filter: blur(8px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2000;
+          padding: 2rem;
+        }
+
+        .dark-mode .modal-overlay {
+          background: rgba(0, 0, 0, 0.8);
+        }
+
+        .light-mode .modal-overlay {
+          background: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 2.5rem;
+          max-width: 500px;
+          width: 100%;
+          position: relative;
+        }
+
+        .dark-mode .modal-content {
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .light-mode .modal-content {
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-close-btn {
+          position: absolute;
+          top: 1.5rem;
+          right: 1.5rem;
+          background: transparent;
+          border: none;
+          color: var(--text-muted);
+          cursor: pointer;
+          padding: 0.5rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 6px;
+          transition: all 0.2s;
+        }
+
+        .dark-mode .modal-close-btn:hover {
+          background: rgba(255, 255, 255, 0.1);
+          color: var(--text);
+        }
+
+        .light-mode .modal-close-btn:hover {
+          background: rgba(0, 0, 0, 0.05);
+          color: var(--text);
+        }
+
+        .modal-title {
+          font-size: 2rem;
+          font-weight: 700;
+          color: var(--text);
+          margin-bottom: 0.5rem;
+        }
+
+        .modal-description {
+          color: var(--text-secondary);
+          font-size: 0.95rem;
+          margin-bottom: 2rem;
+          line-height: 1.6;
+        }
+
+        .modal-form {
+          display: flex;
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+
+        .form-group {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .form-label {
+          color: var(--text);
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+
+        .form-input {
+          background: var(--bg-elevated);
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          padding: 0.75rem 1rem;
+          color: var(--text);
+          font-size: 0.95rem;
+          font-family: 'Chakra Petch', sans-serif;
+          outline: none;
+          transition: all 0.2s;
         }
 
         .form-input:focus {
-          border-color: #ff6b35 !important;
-          background: #1f1f1f !important;
+          border-color: var(--accent);
+          background: var(--bg-card);
+        }
+
+        .form-submit-btn {
+          background: var(--accent);
+          color: white;
+          padding: 0.875rem 1.5rem;
+          border-radius: 8px;
+          border: none;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.3s;
+          font-size: 0.95rem;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+          margin-top: 0.5rem;
         }
 
         .form-submit-btn:hover {
-          background: #ff8555 !important;
+          background: var(--accent-hover);
           transform: translateY(-1px);
         }
 
         .form-submit-btn:active {
           transform: translateY(0);
         }
+
+        .problem-icon-wrapper {
+          width: 48px;
+          height: 48px;
+          background: var(--accent-subtle);
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 1rem;
+        }
+
+        .result-icon-wrapper {
+          width: 56px;
+          height: 56px;
+          background: var(--accent-subtle);
+          border-radius: 14px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto 1.25rem;
+        }
+
+        .footer-copy {
+          font-size: 0.8rem;
+          color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+          .nav-links { display: none; }
+          .solution-layout { grid-template-columns: 1fr; }
+          .results-grid { grid-template-columns: 1fr; }
+          .proof-grid { grid-template-columns: 1fr; }
+          .stats-strip { 
+            flex-wrap: wrap; 
+            gap: 2rem 3rem; 
+          }
+        }
+
+        @media (max-width: 600px) {
+          .hero { padding: 6rem 1.5rem 4rem; }
+          .section { padding: 4rem 1.5rem; }
+          .hero-actions { flex-direction: column; align-items: center; }
+          .cta-actions { flex-direction: column; align-items: center; }
+          .footer-content { flex-direction: column; gap: 1rem; text-align: center; }
+        }
       `}</style>
 
-      {/* Navigation */}
-      <nav style={styles.nav}>
-        <div style={styles.navContainer}>
-          <div style={styles.logoSection}>
-            <img src="/logo.png" alt="PrimaLabs" className="logo-image" style={styles.logoImage} />
-            {/* <span style={styles.logoText}>PrimaLabs</span> */}
-          </div>
-          <button onClick={() => setIsModalOpen(true)} className="btn-primary-nav" style={styles.btnPrimary}>Get Started</button>
+      {/* Nav */}
+      <nav>
+        <a href="#" className="logo">
+          <img src="/logo.png" alt="PrimaLabs" />
+        </a>
+        <ul className="nav-links">
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#solution">Solution</a></li>
+          <li><a href="#results">Results</a></li>
+        </ul>
+        <div className="nav-right">
+          <button 
+            onClick={() => setIsDarkMode(!isDarkMode)} 
+            className="theme-toggle"
+            aria-label="Toggle theme"
+          >
+            {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button onClick={() => setIsModalOpen(true)} className="btn btn-primary">Get a Demo</button>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="hero-section" style={styles.hero}>
-        <div style={styles.heroBg}></div>
-        <div style={styles.heroDots}></div>
-        <div style={styles.heroGlowLeft}></div>
-        <div style={styles.heroGlowRight}></div>
-
-        <div style={styles.heroContent}>
-          <div style={styles.heroBadge}>
-            <Cpu size={20} color="#ff6b35" />{" "}
-            <span> Hardware-in-the-Loop AI Optimization</span>
+      {/* Hero */}
+      <section className="hero">
+        <div className="hero-bg"></div>
+        <div className="hero-content">
+          <div className="hero-eyebrow">
+            <span className="pulse"></span>
+            Now accepting design partners
           </div>
-
-          <h1 className="hero-title" style={styles.heroTitle}>
-            Intelligent Platform for
+          <h1>
+            <span className="gradient">Self-Driving</span>
             <br />
-            <span style={styles.gradientText}>AI Optimization</span>
+            AI Infrastructure
           </h1>
-
-          <p className="hero-description" style={styles.heroDescription}>
-            Our hardware-in-the-loop platform navigates billions of
-            configurations to find the most efficient setup for your AI workload
-            and infrastructure.
+          <p className="hero-sub">
+            Stop spending months tuning AI models. PrimaLabs automatically optimizes your infrastructure—cutting costs 40-60% and deploying 10-100× faster.
           </p>
-
-          <div className="hero-buttons" style={styles.heroButtons}>
-            <button style={styles.btnPrimary} onClick={() => setIsModalOpen(true)}>
-              Request Demo
+          <div className="hero-actions">
+            <button onClick={() => setIsModalOpen(true)} className="btn btn-primary btn-large">
+              Schedule a Demo
               <ArrowRight size={16} />
             </button>
-            {/* <button style={styles.btnSecondary}>Learn More</button> */}
+            <a href="#solution" className="btn btn-ghost btn-large">See How It Works</a>
           </div>
 
-          <div className="hero-stats" style={styles.heroStats}>
-            <StatItem icon="↗" value="87%" label="CPU Efficiency Achieved" />
-            <StatItem icon="↗" value="10-100x" label="Faster Optimization" />
-            <StatItem
-              icon="↗"
-              value="$6.5M+"
-              label="Annual Savings per Deployment"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Problem Section */}
-      <section id="problem" className="problem-section" style={styles.problemSection}>
-        <div className="section-container" style={styles.sectionContainer}>
-          <div style={styles.sectionHeader}>
-            <div style={styles.sectionLabel}>THE PROBLEM</div>
-            <h2 className="section-title" style={styles.sectionTitle}>The AI Efficiency Crisis</h2>
-            <p className="section-description" style={styles.sectionDescription}>
-              Current estimates put losses from inefficiency at $80B-140B
-              annually, or 40-60% of all infrastructure
-            </p>
-          </div>
-
-          <div className="problem-highlight" style={styles.problemHighlight}>
-            <div style={styles.problemIconLarge}>
-              <AlertTriangle size={48} color="#ff6b35" strokeWidth={2} />
+          <div className="stats-strip">
+            <div className="stat">
+              <div className="stat-value">40-60%</div>
+              <div className="stat-label">Cost Reduction</div>
             </div>
-            <div className="problem-value" style={styles.problemValue}>$223B</div>
-            <p style={styles.problemText}>
-              AI market loses{" "}
-              <span style={styles.highlight}>40-60% efficiency</span> due to
-              configuration complexity
-            </p>
-          </div>
-
-          <div className="problem-grid" style={styles.problemGrid}>
-            <ProblemCard
-              icon={<Waves size={24} color="#ff6b35" />}
-              title="Billions of Configurations"
-              description="Hardware and software combinations create an impossible search space for traditional optimization."
-            />
-            <ProblemCard
-              icon={<DollarSign size={24} color="#ff6b35" />}
-              title="Wasted Compute"
-              description="Standard tools waste 30-50% compute exploring poor configurations before finding solutions."
-            />
-            <ProblemCard
-              icon={<AlertTriangle size={24} color="#ff6b35" />}
-              title="Vendor Lock-in"
-              description="Existing tools optimize for single vendors, leaving enterprises trapped with suboptimal choices."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Solution Section */}
-      <section id="solution" className="solution-section" style={styles.solutionSection}>
-        <div className="section-container" style={styles.sectionContainer}>
-          <div style={styles.sectionHeader}>
-            <div style={styles.sectionLabel}>THE SOLUTION</div>
-            <h2 className="section-title" style={styles.sectionTitle}>
-              Hardware-in-the-Loop Intelligence
-            </h2>
-            <p className="section-description" style={styles.sectionDescription}>
-              Our platform closes the loop between prediction and actual
-              performance, automatically converging on the most efficient
-              configurations.
-            </p>
-          </div>
-
-          <div className="solution-flow" style={styles.solutionFlow}>
-            <div className="flow-grid" style={styles.flowGrid}>
-              <FlowItem
-                icon={<RefreshCw size={28} color="#ff6b35" />}
-                title="Hardware & Software"
-                subtitle="Input configurations"
-              />
-              <div className="flow-connector" style={styles.flowConnector}>
-                <ArrowRight size={24} color="#ff6b35" />
-              </div>
-              <FlowItem
-                icon={<BarChart3 size={28} color="#ff6b35" />}
-                title="Learning Model"
-                subtitle="Intelligent navigation"
-              />
-              <div className="flow-connector" style={styles.flowConnector}>
-                <ArrowRight size={24} color="#ff6b35" />
-              </div>
-              <FlowItem
-                icon={<Zap size={28} color="#ff6b35" />}
-                title="AI Evaluation"
-                subtitle="Real-world testing"
-              />
-              <div className="flow-connector" style={styles.flowConnector}>
-                <ArrowRight size={24} color="#ff6b35" />
-              </div>
-              <FlowItem
-                icon={<Scale size={28} color="#ff6b35" />}
-                title="Optimal Config"
-                subtitle="Performance metrics"
-                // highlight
-              />
+            <div className="stat">
+              <div className="stat-value">10-100×</div>
+              <div className="stat-label">Faster Deployment</div>
             </div>
-          </div>
-
-          <div className="solution-features" style={styles.solutionFeatures}>
-            <FeatureCard
-              icon={<RefreshCw size={24} color="#ff6b35" />}
-              title="Discrete-Native Math"
-              description="Handles categorical choices natively, eliminating 30-50% compute waste inherent in standard tools."
-            />
-            <FeatureCard
-              icon={<Zap size={24} color="#ff6b35" />}
-              title="Fail-Fast Efficiency"
-              description="Cuts optimization costs 10-100x by predicting and terminating poor configurations early."
-            />
-            <FeatureCard
-              icon={<BarChart3 size={24} color="#ff6b35" />}
-              title="Multi-Objective Pareto"
-              description="Solves conflicting goals simultaneously—cost vs. latency—delivering optimal business decisions."
-            />
-            <FeatureCard
-              icon={<ArrowDown size={24} color="#ff6b35" />}
-              title="Real Hardware Feedback"
-              description="Optimizes against actual silicon, not simulators, for maximum real-world performance."
-            />
-            <FeatureCard
-              icon={<Building2 size={24} color="#ff6b35" />}
-              title="Exascale-Proven"
-              description="Validated on DOE supercomputers with 50,000+ GPUs, scaling to any AI infrastructure size."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Why Now Section */}
-      <section id="why-now" className="why-now-section" style={styles.whyNowSection}>
-        <div className="section-container" style={styles.sectionContainer}>
-          <div style={styles.sectionHeader}>
-            <div style={styles.sectionLabel}>WHY NOW</div>
-            <h2 className="section-title" style={styles.sectionTitle}>The Perfect Storm</h2>
-            <p className="section-description" style={styles.sectionDescription}>
-              Three forces are converging to create an unprecedented
-              opportunity.
-            </p>
-          </div>
-
-          <TimelineItem
-            number="01"
-            icon={<TrendingUp size={28} color="#ff6b35" />}
-            title="The Cost Crisis is Existential"
-            description="Agentic AI is driving 3-5x inference demand. At $223B infrastructure spend with 40-60% efficiency loss, this hits margins hard. CFOs are mandating action."
-          />
-          <TimelineItem
-            number="02"
-            icon={<RefreshCw size={28} color="#ff6b35" />}
-            title="The Technology is Ready"
-            description="Three years ago, this was impossible. DOE supercomputers and 50,000+ GPUs let us compress a decade of research into production-ready technology."
-          />
-          <TimelineItem
-            number="03"
-            icon={<Users size={28} color="#ff6b35" />}
-            title="The Team is Ready"
-            description="10+ years and $50M+ DOE investment built a moat competitors can't replicate. NVIDIA, AMD, HPE, and Cerebras validation from years of technical trust."
-          />
-
-          <div style={{ textAlign: "center", marginTop: "3rem" }}>
-            <div style={styles.awardBadge}>
-              <Award size={20} color="#ff6b35" />
-              <span>2024 R&D 100 Finalist • 2025 R&D 100 Winner</span>
+            <div className="stat">
+              <div className="stat-value">87%</div>
+              <div className="stat-label">GPU Efficiency</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="cta-section" style={styles.ctaSection}>
-        <div className="section-container" style={styles.sectionContainer}>
-          <div className="cta-box" style={styles.ctaBox}>
-            <div style={styles.ctaGlow}></div>
-            <div style={styles.ctaContent}>
-              <h2 className="cta-title" style={styles.ctaTitle}>
-                Ready to Optimize Your{" "}
-                <span style={styles.gradientText}>
-                  AI
-                  <br />
-                  Infrastructure?
-                </span>
-              </h2>
-              <p className="cta-description" style={styles.ctaDescription}>
-                Join leading enterprises in achieving up to 87% GPU efficiency
-                and millions in annual savings.
+      {/* Problem */}
+      <section className="section section-dark" id="problem">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-label">The Problem</div>
+            <h2 className="section-title">Manual Optimization Can't Keep Up</h2>
+            <p className="section-desc">
+              AI workloads have exploded. Human-driven optimization has become the bottleneck.
+            </p>
+          </div>
+
+          <div className="problem-grid">
+            <div className="problem-card">
+              <div className="problem-icon-wrapper">
+                <Clock size={24} color="#f97316" />
+              </div>
+              <h3>Months of Manual Tuning</h3>
+              <p>
+                Every new model, hardware change, or edge deployment restarts a 3-6 month optimization cycle. Your ML engineers are stuck tuning instead of building.
               </p>
-              <div style={styles.heroButtons}>
-                <button style={styles.btnPrimary} onClick={() => setIsModalOpen(true)}>
-                  Request Demo
-                  <ArrowRight size={16} />
-                </button>
-                {/* <button style={styles.btnSecondary}>
-                  <Mail size={16} />
-                  Contact Sales
-                </button> */}
+              <div className="problem-metric">
+                <div className="problem-metric-value">3-6 mo</div>
+                <div className="problem-metric-label">Typical optimization cycle</div>
+              </div>
+          </div>
+
+            <div className="problem-card">
+              <div className="problem-icon-wrapper">
+                <Hash size={24} color="#f97316" />
+              </div>
+              <h3>Impossible Complexity</h3>
+              <p>
+                10⁹+ parameter combinations across hardware, software, and model settings. No human can navigate this search space effectively.
+              </p>
+              <div className="problem-metric">
+                <div className="problem-metric-value">10⁹+</div>
+                <div className="problem-metric-label">Configuration combinations</div>
+          </div>
+        </div>
+
+            <div className="problem-card">
+              <div className="problem-icon-wrapper">
+                <DollarSign size={24} color="#f97316" />
+              </div>
+              <h3>Wasted Infrastructure</h3>
+              <p>
+                Most deployments achieve only 20-30% GPU utilization. You're paying for compute that sits idle while inference queues bottleneck.
+              </p>
+              <div className="problem-metric">
+                <div className="problem-metric-value">$110B</div>
+                <div className="problem-metric-label">Lost annually industry-wide</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="quote-block">
+            <p>
+              "We have $4M in GPUs sitting 50% idle. My team spent 6 months tuning one model. Now we're deploying to edge and starting from zero again."
+            </p>
+            <cite>— VP Engineering, Fortune 500 Financial Services</cite>
+              </div>
+              </div>
+      </section>
+
+      {/* Solution */}
+      <section className="section" id="solution">
+        <div className="container">
+          <div className="solution-layout">
+            <div className="solution-content">
+              <div className="section-label">The Solution</div>
+              <h2>AI Infrastructure That Drives Itself</h2>
+              <p>
+                PrimaLabs delivers truly autonomous optimization—infrastructure that understands itself, optimizes itself, and gets better over time. No manual tuning. No human bottlenecks.
+              </p>
+
+              <div className="feature-list">
+                <div className="feature-item">
+                  <div className="feature-check">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+              </div>
+                  <p>
+                    <strong>Self-Aware:</strong> Deeply understands your hardware, software, and workload patterns. Knows NVIDIA, AMD, Intel, edge devices—and how to get the most from each.
+                  </p>
+            </div>
+                <div className="feature-item">
+                  <div className="feature-check">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+          </div>
+                  <p>
+                    <strong>Self-Optimizing:</strong> Automatically navigates billions of configurations to find optimal settings. Balances cost, latency, and throughput simultaneously.
+                  </p>
+          </div>
+                <div className="feature-item">
+                  <div className="feature-check">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M20 6L9 17l-5-5"></path>
+                    </svg>
+        </div>
+                  <p>
+                    <strong>Self-Improving:</strong> Gets smarter with every run. Learns from every deployment. Transfers knowledge across your entire infrastructure.
+                  </p>
+                </div>
+              </div>
+          </div>
+
+            <div className="solution-visual">
+              <div className="loop-diagram">
+                <div className="loop-step active">
+                  <div className="loop-num">1</div>
+                  <div className="loop-text">
+                    <strong>Self-Aware</strong>
+                    <span>Profiles hardware, software & workloads</span>
+            </div>
+          </div>
+                <div className="loop-arrow">↓</div>
+                <div className="loop-step active">
+                  <div className="loop-num">2</div>
+                  <div className="loop-text">
+                    <strong>Self-Optimizing</strong>
+                    <span>Searches billions of configurations automatically</span>
+        </div>
+                </div>
+                <div className="loop-arrow">↓</div>
+                <div className="loop-step active">
+                  <div className="loop-num">3</div>
+                  <div className="loop-text">
+                    <strong>Self-Improving</strong>
+                    <span>Learns from every run, transfers knowledge</span>
+                  </div>
+                </div>
+              </div>
+              <div className="loop-badge">
+                <span>♾️ Continuous Autonomous Loop</span>
               </div>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Results */}
+      <section className="section section-dark" id="results">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-label">Proven Results</div>
+            <h2 className="section-title">Validated at Exascale</h2>
+            <p className="section-desc">
+              Technology proven on the world's most powerful supercomputers—now available for enterprise AI.
+            </p>
+          </div>
+
+          <div className="results-grid">
+            <div className="result-card">
+              <div className="result-icon-wrapper">
+                <Building2 size={28} color="#f97316" />
+              </div>
+              <div className="result-value">65,000+</div>
+              <h3>GPUs Validated</h3>
+              <p>
+                Simultaneously optimized on Frontier supercomputer—65× larger than typical enterprise clusters.
+              </p>
+          </div>
+
+            <div className="result-card">
+              <div className="result-icon-wrapper">
+                <Zap size={28} color="#f97316" />
+              </div>
+              <div className="result-value">87%</div>
+              <h3>GPU Efficiency</h3>
+              <p>
+                Achieved on 175B parameter LLM vs. 70-75% industry baseline. Translates to millions in annual savings.
+              </p>
+          </div>
+
+            <div className="result-card">
+              <div className="result-icon-wrapper">
+                <Rocket size={28} color="#f97316" />
+              </div>
+              <div className="result-value">10×</div>
+              <h3>Faster Deployment</h3>
+              <p>
+                Days instead of months. $200K-$500K engineering cost savings from eliminating manual tuning.
+              </p>
+              </div>
+              </div>
+
+          <div className="proof-grid" style={{ marginTop: "2rem" }}>
+            <div className="proof-card">
+              <h3>Case Studies</h3>
+              <div className="proof-list">
+                <div className="proof-item">
+                  <strong>AMD Frontier:</strong> 87% efficiency for 175B LLM across 3,072 GPUs. $6.5M-$26M annual savings.
+              </div>
+                <div className="proof-item">
+                  <strong>NVIDIA DGX:</strong> 10× faster deployment, $500K engineering savings from automation.
+          </div>
+                <div className="proof-item">
+                  <strong>Edge (NVIDIA Orin):</strong> 35% latency reduction, 2.1× power efficiency.
+        </div>
+    </div>
+            </div>
+
+            <div className="proof-card">
+              <h3>Recognition</h3>
+              <div className="proof-list">
+                <div className="proof-item">
+                  <strong>Gordon Bell Prize Finalist</strong> — 2024 & 2025
+    </div>
+                <div className="proof-item">
+                  <strong>R&D 100 Award Winner</strong> — 2025
+  </div>
+                <div className="proof-item">
+                  <strong>30+ peer-reviewed publications</strong> on core technology
+  </div>
+                <div className="proof-item">
+                  <strong>$50M+ DOE-funded research</strong> over 10+ years
+    </div>
+  </div>
+  </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="cta" id="contact">
+        <div className="cta-bg"></div>
+        <div className="cta-content">
+          <h2>Ready for Self-Driving AI Infrastructure?</h2>
+          <p>
+            See how PrimaLabs can cut your AI infrastructure costs by 40-60% while deploying 10-100× faster.
+          </p>
+          <div className="cta-actions">
+            <button onClick={() => setIsModalOpen(true)} className="btn btn-primary btn-large">
+              Get a Demo
+              <ArrowRight size={16} />
+            </button>
+      </div>
+      </div>
       </section>
 
       {/* Footer */}
-      <footer style={styles.footer}>
-        <div className="footer-container" style={styles.footerContainer}>
-          <div style={styles.logoSection}>
-            <img src="/logo.png" alt="PrimaLabs" style={styles.logoImage} />
-            {/* <span style={styles.logoText}>PrimaLabs</span> */}
-          </div>
-
-          <div className="footer-links" style={styles.footerLinks}>
-            <Link to="/privacy" style={styles.footerLink}>
-              Privacy
-            </Link>
-            <Link to="/terms" style={styles.footerLink}>
-              Terms
-            </Link>
-            <a href="mailto:info@primalabs.ai" style={styles.footerLink}>
-              info@primalabs.ai
-            </a>
-          </div>
-
-          <div style={styles.footerCopyright}>
-            <span>© 2025 PrimaLabs. All rights reserved.</span>
-          </div>
-        </div>
+      <footer>
+        <div className="footer-content">
+          <div className="footer-links">
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
+            <a href="mailto:contact@primalabs.ai">Contact</a>
+    </div>
+          <div className="footer-copy">© 2026 PrimaLabs, Inc.</div>
+  </div>
       </footer>
 
       {/* Request Demo Modal */}
       {isModalOpen && (
-        <div style={styles.modalOverlay} onClick={() => setIsModalOpen(false)}>
-          <div className="modal-content" style={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay" onClick={() => setIsModalOpen(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <button
               className="modal-close-btn"
-              style={styles.modalCloseBtn}
               onClick={() => setIsModalOpen(false)}
             >
               <X size={24} />
             </button>
-            <h2 className="modal-title" style={styles.modalTitle}>Request a Demo</h2>
-            <p style={styles.modalDescription}>
+            <h2 className="modal-title">Request a Demo</h2>
+            <p className="modal-description">
               Fill out the form below and we'll get back to you shortly.
             </p>
             <form
-              style={styles.modalForm}
+              className="modal-form"
               onSubmit={(e) => {
                 e.preventDefault();
-                // Handle form submission here
                 console.log("Form submitted:", formData);
-                // You can add API call here
                 alert("Thank you for your interest! We'll be in touch soon.");
                 setIsModalOpen(false);
                 setFormData({ name: "", email: "", company: "" });
               }}
             >
-              <div style={styles.formGroup}>
-                <label style={styles.formLabel}>Name</label>
+              <div className="form-group">
+                <label className="form-label">Name</label>
                 <input
                   type="text"
                   className="form-input"
-                  style={styles.formInput}
                   placeholder="Enter your name"
                   value={formData.name}
                   onChange={(e) =>
@@ -600,12 +1349,11 @@ const PrimaLabsWebsite = () => {
                   required
                 />
               </div>
-              <div style={styles.formGroup}>
-                <label style={styles.formLabel}>Email</label>
+              <div className="form-group">
+                <label className="form-label">Email</label>
                 <input
                   type="email"
                   className="form-input"
-                  style={styles.formInput}
                   placeholder="Enter your email"
                   value={formData.email}
                   onChange={(e) =>
@@ -614,12 +1362,11 @@ const PrimaLabsWebsite = () => {
                   required
                 />
               </div>
-              <div style={styles.formGroup}>
-                <label style={styles.formLabel}>Company</label>
+              <div className="form-group">
+                <label className="form-label">Company</label>
                 <input
                   type="text"
                   className="form-input"
-                  style={styles.formInput}
                   placeholder="Enter your company name"
                   value={formData.company}
                   onChange={(e) =>
@@ -628,7 +1375,7 @@ const PrimaLabsWebsite = () => {
                   required
                 />
               </div>
-              <button type="submit" className="form-submit-btn" style={styles.formSubmitBtn}>
+              <button type="submit" className="form-submit-btn">
                 Submit Request
                 <ArrowRight size={16} />
               </button>
@@ -638,685 +1385,6 @@ const PrimaLabsWebsite = () => {
       )}
     </div>
   );
-};
-
-// Component: StatItem
-const StatItem = ({ icon, value, label }) => (
-  <div style={styles.statItem}>
-    <div style={styles.statValue}>
-      <span style={styles.statIcon}>{icon}</span>
-      <span style={styles.statValueText}>{value}</span>
-    </div>
-    <div style={styles.statLabel}>{label}</div>
-  </div>
-);
-
-// Component: ProblemCard
-const ProblemCard = ({ icon, title, description }) => (
-  <div className="animate-on-scroll" style={styles.problemCard}>
-    <div style={styles.cardIcon}>{icon}</div>
-    <h3 style={styles.cardTitle}>{title}</h3>
-    <p style={styles.cardDescription}>{description}</p>
-  </div>
-);
-
-// Component: FlowItem
-const FlowItem = ({ icon, title, subtitle, highlight }) => (
-  <div style={styles.flowItem}>
-    <div style={highlight ? styles.flowIconHighlight : styles.flowIcon}>
-      {icon}
-    </div>
-    <h4 style={styles.flowTitle}>{title}</h4>
-    <p style={styles.flowSubtitle}>{subtitle}</p>
-  </div>
-);
-
-// Component: FeatureCard
-const FeatureCard = ({ icon, title, description }) => (
-  <div className="animate-on-scroll" style={styles.featureCard}>
-    <div style={styles.cardIcon}>{icon}</div>
-    <h3 style={styles.cardTitle}>{title}</h3>
-    <p style={styles.cardDescription}>{description}</p>
-  </div>
-);
-
-// Component: TimelineItem
-  const TimelineItem = ({ number, icon, title, description }) => (
-  <div className="animate-on-scroll" style={styles.timelineItem}>
-    <div className="timeline-header" style={styles.timelineHeader}>
-      <div className="timeline-icon-wrapper" style={styles.timelineIconWrapper}>
-        <div style={styles.timelineIcon}>{icon}</div>
-        <span className="timeline-number" style={styles.timelineNumber}>{number}</span>
-      </div>
-      <div style={styles.timelineContent}>
-        <h3 className="timeline-title" style={styles.timelineTitle}>{title}</h3>
-        <p style={styles.timelineDescription}>{description}</p>
-      </div>
-    </div>
-  </div>
-);
-
-// Styles object
-const styles = {
-  app: {
-    background: "#0a0a0a",
-    color: "#ffffff",
-    minHeight: "100vh",
-  },
-
-  // Navigation
-  nav: {
-    position: "fixed",
-    top: 0,
-    left: 0,
-    right: 0,
-    background: "rgba(10, 10, 10, 0.95)",
-    backdropFilter: "blur(20px)",
-    borderBottom: "1px solid #1a1a1a",
-    zIndex: 1000,
-    padding: "1rem 0",
-  },
-  navContainer: {
-    maxWidth: "1400px",
-    margin: "0 auto",
-    padding: "0 2rem",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  logoSection: {
-    display: "flex",
-    alignItems: "center",
-    gap: "0.75rem",
-  },
-  logoImage: {
-    width: "140px",
-    height: "60px",
-    objectFit: "contain",
-  },
-  logoText: {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: "1.15rem",
-    fontWeight: 600,
-    color: "#ffffff",
-  },
-  navLinks: {
-    display: "flex",
-    gap: "2rem",
-    alignItems: "center",
-  },
-  navLink: {
-    color: "#a1a1aa",
-    textDecoration: "none",
-    fontSize: "0.9rem",
-    transition: "color 0.3s",
-    fontWeight: 500,
-  },
-  btnPrimary: {
-    background: "#ff6b35",
-    color: "white",
-    padding: "0.7rem 1.4rem",
-    borderRadius: "6px",
-    border: "none",
-    fontWeight: 600,
-    cursor: "pointer",
-    transition: "all 0.3s",
-    fontSize: "0.9rem",
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "0.5rem",
-  },
-  btnSecondary: {
-    background: "transparent",
-    color: "#ffffff",
-    padding: "0.7rem 1.4rem",
-    borderRadius: "6px",
-    border: "1px solid #2a2a2a",
-    fontWeight: 600,
-    cursor: "pointer",
-    transition: "all 0.3s",
-    fontSize: "0.9rem",
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "0.5rem",
-  },
-
-  // Hero Section
-  hero: {
-    minHeight: "100vh",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    position: "relative",
-    padding: "8rem 2rem 4rem",
-    overflow: "hidden",
-  },
-  heroBg: {
-    position: "absolute",
-    inset: 0,
-    background:
-      "radial-gradient(ellipse at top, rgba(255, 107, 53, 0.08) 0%, transparent 50%)",
-  },
-  heroDots: {
-    position: "absolute",
-    inset: 0,
-    backgroundImage:
-      "radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px)",
-    backgroundSize: "40px 40px",
-    opacity: 0.5,
-  },
-  heroGlowLeft: {
-    position: "absolute",
-    top: "25%",
-    left: "25%",
-    width: "500px",
-    height: "500px",
-    background:
-      "radial-gradient(circle, rgba(255, 107, 53, 0.15) 0%, transparent 70%)",
-    filter: "blur(60px)",
-  },
-  heroGlowRight: {
-    position: "absolute",
-    bottom: "25%",
-    right: "25%",
-    width: "400px",
-    height: "400px",
-    background:
-      "radial-gradient(circle, rgba(255, 165, 0, 0.1) 0%, transparent 70%)",
-    filter: "blur(60px)",
-  },
-  heroContent: {
-    maxWidth: "1000px",
-    textAlign: "center",
-    position: "relative",
-    zIndex: 1,
-  },
-  heroBadge: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "0.5rem",
-    background: "rgba(255, 107, 53, 0.15)",
-    padding: "0.5rem 1rem",
-    borderRadius: "50px",
-    marginBottom: "2rem",
-    fontSize: "0.8rem",
-    color: "#ff6b35",
-    fontWeight: 500,
-    border: "1px solid rgba(255, 107, 53, 0.3)",
-  },
-  heroTitle: {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: "4rem",
-    fontWeight: 800,
-    lineHeight: 1.1,
-    marginBottom: "1.5rem",
-  },
-  gradientText: {
-    background: "linear-gradient(135deg, #ff6b35 0%, #ffa500 100%)",
-    WebkitBackgroundClip: "text",
-    WebkitTextFillColor: "transparent",
-    backgroundClip: "text",
-  },
-  heroDescription: {
-    fontSize: "1.15rem",
-    color: "#a1a1aa",
-    maxWidth: "800px",
-    margin: "0 auto 2.5rem",
-    lineHeight: 1.7,
-  },
-  heroButtons: {
-    display: "flex",
-    gap: "1rem",
-    justifyContent: "center",
-    flexWrap: "wrap",
-    marginBottom: "4rem",
-  },
-  heroStats: {
-    display: "grid",
-    gridTemplateColumns: "repeat(3, 1fr)",
-    gap: "2rem",
-    marginTop: "5rem",
-    paddingTop: "3rem",
-    borderTop: "1px solid #1a1a1a",
-  },
-  statItem: {
-    textAlign: "center",
-  },
-  statValue: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "0.5rem",
-    marginBottom: "0.5rem",
-  },
-  statIcon: {
-    fontSize: "1.2rem",
-    color: "#ff6b35",
-  },
-  statValueText: {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: "1.5rem",
-    fontWeight: 700,
-    color: "#ffffff",
-  },
-  statLabel: {
-    color: "#71717a",
-    fontSize: "0.85rem",
-  },
-
-  // Section Styling
-  sectionContainer: {
-    maxWidth: "1200px",
-    margin: "0 auto",
-    padding: "0 2rem",
-  },
-  sectionHeader: {
-    textAlign: "center",
-    marginBottom: "4rem",
-  },
-  sectionLabel: {
-    color: "#ff6b35",
-    fontSize: "0.75rem",
-    fontWeight: 700,
-    textTransform: "uppercase",
-    letterSpacing: "2px",
-    marginBottom: "1rem",
-  },
-  sectionTitle: {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: "2.75rem",
-    fontWeight: 800,
-    marginBottom: "1rem",
-  },
-  sectionDescription: {
-    fontSize: "1.1rem",
-    color: "#a1a1aa",
-    maxWidth: "700px",
-    margin: "0 auto",
-    lineHeight: 1.7,
-  },
-
-  // Problem Section
-  problemSection: {
-    padding: "6rem 0",
-    background: "#0a0a0a",
-  },
-  problemHighlight: {
-    background: "#141414",
-    border: "1px solid #1a1a1a",
-    borderRadius: "16px",
-    padding: "3rem",
-    textAlign: "center",
-    marginBottom: "3rem",
-  },
-  problemIconLarge: {
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: "1rem",
-  },
-  problemValue: {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: "4.5rem",
-    fontWeight: 900,
-    color: "#fff",
-    lineHeight: 1,
-    marginBottom: "1rem",
-  },
-  problemText: {
-    fontSize: "1.15rem",
-    color: "#a1a1aa",
-    marginTop: "1rem",
-    lineHeight: 1.7,
-  },
-  highlight: {
-    color: "#ff6b35",
-    fontWeight: 600,
-  },
-  problemGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-    gap: "1.5rem",
-  },
-  problemCard: {
-    background: "#141414",
-    border: "1px solid #1a1a1a",
-    borderRadius: "12px",
-    padding: "2rem",
-  },
-  cardIcon: {
-    width: "48px",
-    height: "48px",
-    background: "rgba(255, 107, 53, 0.1)",
-    borderRadius: "8px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: "1.5rem",
-    color: "#ff6b35",
-  },
-  cardTitle: {
-    fontSize: "1.1rem",
-    fontWeight: 700,
-    marginBottom: "0.75rem",
-  },
-  cardDescription: {
-    color: "#a1a1aa",
-    fontSize: "0.9rem",
-    lineHeight: 1.7,
-  },
-
-  // Solution Section
-  solutionSection: {
-    padding: "6rem 0",
-    background: "#0a0a0a",
-  },
-  solutionFlow: {
-    background: "#141414",
-    border: "1px solid #1a1a1a",
-    borderRadius: "16px",
-    padding: "3rem 2rem",
-    marginBottom: "3rem",
-  },
-  flowGrid: {
-    display: "grid",
-    gridTemplateColumns: "1fr auto 1fr auto 1fr auto 1fr",
-    gap: "1rem",
-    alignItems: "center",
-  },
-  flowItem: {
-    textAlign: "center",
-    padding: "1rem",
-  },
-  flowIcon: {
-    width: "64px",
-    height: "64px",
-    background: "rgba(255, 107, 53, 0.1)",
-    borderRadius: "12px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    margin: "0 auto 1rem",
-    border: "1px solid rgba(255, 107, 53, 0.2)",
-  },
-  flowIconHighlight: {
-    width: "64px",
-    height: "64px",
-    background: "#ff6b35",
-    borderRadius: "12px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    margin: "0 auto 1rem",
-    boxShadow: "0 0 30px rgba(255, 107, 53, 0.4)",
-  },
-  flowTitle: {
-    fontWeight: 700,
-    fontSize: "0.95rem",
-    marginBottom: "0.25rem",
-  },
-  flowSubtitle: {
-    fontSize: "0.8rem",
-    color: "#71717a",
-  },
-  flowConnector: {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  solutionFeatures: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-    gap: "1.5rem",
-  },
-  featureCard: {
-    background: "#141414",
-    border: "1px solid #1a1a1a",
-    borderRadius: "12px",
-    padding: "2rem",
-    transition: "all 0.3s",
-  },
-
-  // Why Now Section
-  whyNowSection: {
-    padding: "6rem 0",
-    background: "#0a0a0a",
-  },
-  timelineItem: {
-    background: "#141414",
-    border: "1px solid #1a1a1a",
-    borderRadius: "16px",
-    padding: "2.5rem",
-    marginBottom: "1.5rem",
-    transition: "all 0.3s",
-  },
-  timelineHeader: {
-    display: "flex",
-    gap: "2rem",
-    alignItems: "flex-start",
-  },
-  timelineIconWrapper: {
-    display: "flex",
-    gap: "1.5rem",
-    alignItems: "flex-start",
-  },
-  timelineIcon: {
-    width: "56px",
-    height: "56px",
-    background: "rgba(255, 107, 53, 0.1)",
-    borderRadius: "12px",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-    border: "1px solid rgba(255, 107, 53, 0.2)",
-  },
-  timelineNumber: {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: "3rem",
-    fontWeight: 800,
-    color: "rgba(255, 107, 53, 0.2)",
-    lineHeight: 1,
-  },
-  timelineContent: {
-    flex: 1,
-  },
-  timelineTitle: {
-    fontSize: "1.3rem",
-    fontWeight: 700,
-    marginBottom: "1rem",
-  },
-  timelineDescription: {
-    color: "#a1a1aa",
-    lineHeight: 1.8,
-    fontSize: "0.95rem",
-  },
-  awardBadge: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "0.75rem",
-    background: "#141414",
-    border: "1px solid rgba(255, 107, 53, 0.3)",
-    borderRadius: "50px",
-    padding: "1rem 1.75rem",
-    fontSize: "0.9rem",
-  },
-
-  // CTA Section
-  ctaSection: {
-    padding: "6rem 0",
-    background: "#0a0a0a",
-  },
-  ctaBox: {
-    background: "#141414",
-    border: "1px solid #1a1a1a",
-    borderRadius: "24px",
-    padding: "4rem 3rem",
-    textAlign: "center",
-    position: "relative",
-    overflow: "hidden",
-  },
-  ctaGlow: {
-    position: "absolute",
-    top: 0,
-    left: "50%",
-    transform: "translateX(-50%)",
-    width: "400px",
-    height: "400px",
-    background:
-      "radial-gradient(circle, rgba(255, 107, 53, 0.2) 0%, transparent 70%)",
-    filter: "blur(60px)",
-  },
-  ctaContent: {
-    position: "relative",
-    zIndex: 1,
-  },
-  ctaTitle: {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: "2.75rem",
-    fontWeight: 800,
-    marginBottom: "1rem",
-    lineHeight: 1.2,
-  },
-  ctaDescription: {
-    fontSize: "1.1rem",
-    color: "#a1a1aa",
-    maxWidth: "700px",
-    margin: "0 auto 2.5rem",
-    lineHeight: 1.7,
-  },
-
-  // Footer
-  footer: {
-    padding: "3rem 0",
-    borderTop: "1px solid #1a1a1a",
-    background: "#0a0a0a",
-  },
-  footerContainer: {
-    maxWidth: "1400px",
-    margin: "0 auto",
-    padding: "0 2rem",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    flexWrap: "wrap",
-    gap: "2rem",
-  },
-  footerLinks: {
-    display: "flex",
-    gap: "2rem",
-    flexWrap: "wrap",
-  },
-  footerLink: {
-    color: "#71717a",
-    textDecoration: "none",
-    fontSize: "0.85rem",
-    transition: "color 0.3s",
-    fontWeight: 500,
-  },
-  footerCopyright: {
-    color: "#71717a",
-    fontSize: "0.85rem",
-    display: "flex",
-    alignItems: "center",
-    gap: "1rem",
-  },
-
-  // Modal Styles
-  modalOverlay: {
-    position: "fixed",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    background: "rgba(0, 0, 0, 0.8)",
-    backdropFilter: "blur(8px)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 2000,
-    padding: "2rem",
-  },
-  modalContent: {
-    background: "#141414",
-    border: "1px solid #1a1a1a",
-    borderRadius: "16px",
-    padding: "2.5rem",
-    maxWidth: "500px",
-    width: "100%",
-    position: "relative",
-    boxShadow: "0 20px 60px rgba(0, 0, 0, 0.5)",
-  },
-  modalCloseBtn: {
-    position: "absolute",
-    top: "1.5rem",
-    right: "1.5rem",
-    background: "transparent",
-    border: "none",
-    color: "#a1a1aa",
-    cursor: "pointer",
-    padding: "0.5rem",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: "6px",
-    transition: "all 0.2s",
-  },
-  modalTitle: {
-    fontFamily: "'Inter', sans-serif",
-    fontSize: "2rem",
-    fontWeight: 700,
-    color: "#ffffff",
-    marginBottom: "0.5rem",
-  },
-  modalDescription: {
-    color: "#a1a1aa",
-    fontSize: "0.95rem",
-    marginBottom: "2rem",
-    lineHeight: 1.6,
-  },
-  modalForm: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "1.5rem",
-  },
-  formGroup: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "0.5rem",
-  },
-  formLabel: {
-    color: "#ffffff",
-    fontSize: "0.9rem",
-    fontWeight: 500,
-  },
-  formInput: {
-    background: "#1a1a1a",
-    border: "1px solid #2a2a2a",
-    borderRadius: "8px",
-    padding: "0.75rem 1rem",
-    color: "#ffffff",
-    fontSize: "0.95rem",
-    fontFamily: "'Inter', sans-serif",
-    outline: "none",
-    transition: "all 0.2s",
-  },
-  formSubmitBtn: {
-    background: "#ff6b35",
-    color: "white",
-    padding: "0.875rem 1.5rem",
-    borderRadius: "8px",
-    border: "none",
-    fontWeight: 600,
-    cursor: "pointer",
-    transition: "all 0.3s",
-    fontSize: "0.95rem",
-    display: "inline-flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "0.5rem",
-    marginTop: "0.5rem",
-  },
 };
 
 export default PrimaLabsWebsite;
