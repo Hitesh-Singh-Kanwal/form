@@ -46,7 +46,7 @@ const Solution = ({ onRequestDemo }) => {
               </div>
             </div>
 
-            <div style={{ marginTop: "1.5rem" }}>
+            <div className="mt-6">
               <button onClick={onRequestDemo} className="btn btn-primary">Request a Demo</button>
             </div>
           </div>

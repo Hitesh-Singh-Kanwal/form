@@ -14,8 +14,7 @@ const ProductCarousel = () => {
         </div>
 
         <div
-          className="carousel"
-          style={{ display: "flex", gap: "1rem", overflowX: "auto", padding: "1.5rem 0" }}
+          className="carousel flex gap-4 overflow-x-auto py-4"
           ref={(el) => (window.primaCarousel = el)}
           onMouseEnter={() => (window._primaPaused = true)}
           onMouseLeave={() => (window._primaPaused = false)}
@@ -33,12 +32,12 @@ const ProductCarousel = () => {
             const icons = [Building2, Zap, Rocket, Clock, Hash, DollarSign, Moon, Sun];
             const IconComp = icons[i % icons.length];
             return (
-              <div key={i} className="result-card" style={{ minWidth: 260, flex: "0 0 auto" }}>
+            <div key={i} className="result-card" style={{ minWidth: 260, flex: "0 0 auto" }}>
                 <div className="result-icon-wrapper">
                   {React.createElement(IconComp, { size: 28, color: "#f97316" })}
                 </div>
-                <h3 style={{ marginTop: 8 }}>{c[0]}</h3>
-                <p style={{ marginTop: 8 }}>{c[1]}</p>
+                <h3 className="mt-2">{c[0]}</h3>
+                <p className="mt-2">{c[1]}</p>
               </div>
             );
           })}

@@ -8,17 +8,17 @@ const CTA = ({ onRequestDemo }) => {
       <div className="cta-content">
         <h2>AI Performance Engineering Starts Here.</h2>
         <p>Be among the first to deploy AI infrastructure optimization that actually works.</p>
-        <div className="cta-actions" style={{ justifyContent: "center", gap: "1rem" }}>
+        <div className="cta-actions flex justify-center gap-4">
           <button onClick={onRequestDemo} className="btn btn-primary btn-large">
             Request a Demo
             <ArrowRight size={16} />
           </button>
-          <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-            <input type="email" placeholder="Enter your email" className="form-input" style={{ minWidth: 260 }} />
-            <button className="btn btn-ghost" style={{ padding: "0.7rem 1rem" }}>Subscribe</button>
+          <div className="flex items-center gap-2">
+            <input type="email" placeholder="Enter your email" className="form-input min-w-[260px]" />
+            <button className="btn btn-ghost py-2 px-4">Subscribe</button>
           </div>
         </div>
-        <div style={{ marginTop: "1rem", color: "var(--text-secondary)" }}>
+        <div className="mt-4 text-[var(--text-secondary)]">
           Contact: <a href="mailto:hello@primalabs.ai">hello@primalabs.ai</a>
         </div>
       </div>

@@ -12,7 +12,7 @@ const Why = () => {
           </p>
         </div>
 
-        <div className="results-grid" style={{ marginBottom: "2rem" }}>
+          <div className="results-grid mb-8">
           <div className="result-card">
             <div className="result-value">65K+</div>
             <h3>Scale</h3>

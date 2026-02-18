@@ -1,16 +1,16 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 const Footer = () => {
   return (
     <>
-      <section className="section" style={{ padding: "2rem" }}>
-        <div className="container" style={{ display: "flex", gap: "1rem", alignItems: "center", justifyContent: "space-between" }}>
+      <section className="section py-8">
+        <div className="container mx-auto flex items-center justify-between gap-4">
           <div>
             <strong>Stay informed.</strong>
-            <div style={{ color: "var(--text-secondary)" }}>Subscribe to our newsletter for product updates and case studies.</div>
+            <div className="text-secondary">Subscribe to our newsletter for product updates and case studies.</div>
           </div>
-          <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+          <div className="flex gap-2 items-center">
             <input type="email" className="form-input" placeholder="Your email" />
             <button className="btn btn-primary">Subscribe to our Newsletter</button>
           </div>
@@ -19,8 +19,8 @@ const Footer = () => {
       <footer>
         <div className="footer-content">
           <div className="footer-links">
-            <Link to="/terms">Terms & Conditions</Link>
-            <Link to="/privacy">Privacy Policy</Link>
+            <Link href="/terms">Terms & Conditions</Link>
+            <Link href="/privacy">Privacy Policy</Link>
             <a href="mailto:hello@primalabs.ai">hello@primalabs.ai</a>
           </div>
           <div className="footer-copy">© 2026 PrimaLabs.AI</div>
