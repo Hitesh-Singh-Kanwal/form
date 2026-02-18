@@ -1,17 +1,20 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  X,
-  Clock,
-  Hash,
-  DollarSign,
-  Building2,
-  Zap,
-  Rocket,
-  Moon,
-  Sun,
-} from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
+import Nav from "./Nav";
+import Hero from "./Hero";
+import Problem from "./Problem";
+import Solution from "./Solution";
+import ProductCarousel from "./ProductCarousel";
+import Why from "./Why";
+import Enable from "./Enable";
+import Features from "./Features";
+import WhoWeHelp from "./WhoWeHelp";
+import Resources from "./Resources";
+import CTA from "./CTA";
+import Footer from "./Footer";
+import Stats from "./Stats";
+
 
 const PrimaLabsWebsite = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -330,7 +333,7 @@ const PrimaLabsWebsite = () => {
         .hero-bg {
           position: absolute;
           inset: 0;
-          background:
+          background: 
             radial-gradient(ellipse 80% 50% at 50% 0%, var(--accent-glow), transparent 70%),
             radial-gradient(circle at 20% 80%, rgba(249, 115, 22, 0.05), transparent 40%),
             radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.05), transparent 40%),
@@ -387,6 +390,14 @@ const PrimaLabsWebsite = () => {
         }
 
         .hero h1 .gradient {
+          background: linear-gradient(135deg, var(--accent) 0%, #fdba74 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        /* Reusable gradient text class (orange theme) */
+        .gradient {
           background: linear-gradient(135deg, var(--accent) 0%, #fdba74 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
@@ -1075,483 +1086,30 @@ const PrimaLabsWebsite = () => {
         }
       `}</style>
 
-      {/* Nav */}
-      <nav>
-        <a href="#home" className="logo">
-          <img src={isDarkMode ? "/logo.png" : "/logo-light.png"} alt="PrimaLabs" />
-        </a>
-        <ul className="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#product">Product</a></li>
-          <li><a href="#who-we-help">Who We Help</a></li>
-          <li><a href="#resources">Resources</a></li>
-        </ul>
-        <div className="nav-right">
-          <button 
-            onClick={() => setIsDarkMode(!isDarkMode)} 
-            className="theme-toggle"
-            aria-label="Toggle theme"
-          >
-            {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <button onClick={() => setIsModalOpen(true)} className="btn btn-primary">Request a Demo</button>
-        </div>
-      </nav>
+      <Nav isDarkMode={isDarkMode} onToggleTheme={() => setIsDarkMode(!isDarkMode)} onRequestDemo={() => setIsModalOpen(true)} />
 
-      {/* Hero */}
-      <section className="hero" id="home">
-        <div className="hero-bg"></div>
-        <div className="hero-content">
-          <div className="hero-eyebrow">
-            <span className="pulse"></span>
-            AI Infrastructure Optimization
-          </div>
-          <h1>
-            AI Infrastructure Optimization. Made Easy.
-          </h1>
-          <p className="hero-sub">
-            Your AI performance engineering agent that learns your infrastructure, follows your constraints, and accelerates deployment—so revenue never waits on optimization.
-          </p>
-          <div className="hero-actions">
-            <button onClick={() => setIsModalOpen(true)} className="btn btn-primary btn-large">
-              Request a Demo
-              <ArrowRight size={16} />
-            </button>
-            <a href="#solution" className="btn btn-ghost btn-large">See How It Works</a>
-          </div>
+      <Hero onRequestDemo={() => setIsModalOpen(true)} />
+      <Stats />
 
-          <div className="stats-strip">
-            <div className="stat">
-              <div className="stat-value">10–100x</div>
-              <div className="stat-label">Faster optimization cycles</div>
-            </div>
-            <div className="stat">
-              <div className="stat-value" data-target="65000" data-suffix="+">0</div>
-              <div className="stat-label">GPUs validated at exascale</div>
-            </div>
-            <div className="stat">
-              <div className="stat-value" data-target="60" data-suffix="%">0</div>
-              <div className="stat-label">Reduction in infrastructure costs</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Features />
 
-      {/* Features */}
-      <section className="section" id="features">
-        <div className="container">
-          <div className="section-header">
-            <div className="section-label">Features</div>
-            <h2 className="section-title">Your All-in-One AI Optimization Platform</h2>
-            <p className="section-desc">Real-time intelligence, adaptive optimization, continuous verification, and connected ROI—on one platform.</p>
-          </div>
+      <WhoWeHelp />
 
-          <div className="problem-grid">
-            <div className="problem-card">
-              <h3>Real-Time Performance Intelligence</h3>
-              <p>Monitor GPU utilization, throughput, latency and cost efficiency across every deployment in a single view.</p>
-            </div>
-            <div className="problem-card">
-              <h3>Adaptive Optimization Engine</h3>
-              <p>Optimization processes adapt by hardware vendor, model architecture, deployment target, and historical outcomes.</p>
-            </div>
-            <div className="problem-card">
-              <h3>Continuous Verification</h3>
-              <p>Benchmarks, regression checks, and artifacts are tracked automatically and stored for audit.</p>
-            </div>
-            <div className="problem-card">
-              <h3>Connected ROI Dashboard</h3>
-              <p>Track GPU cost savings, deployment acceleration, and engineering hours recovered tied directly to your pipeline.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Problem />
 
-      {/* Who We Help */}
-      <section className="section section-dark" id="who-we-help">
-        <div className="container" style={{ display: "flex", alignItems: "center", gap: "2rem" }}>
-          <div style={{ flex: 1 }}>
-            <h2 className="section-title">Who We Help</h2>
-            <p className="section-desc">Enterprise customers with 100+ GPUs including chip vendors, cloud providers, Fortune 500 enterprises, and AI-native companies running GPU infrastructure at scale.</p>
-          </div>
-          <div style={{ flex: 1 }}>
-            <div className="result-card">
-              <h3>Enterprise GPU Fleets</h3>
-              <p>Whether you’re proving chip performance, maximizing cluster utilization, or accelerating production deployments—PrimaLabs turns infrastructure spend into measurable ROI.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Solution onRequestDemo={() => setIsModalOpen(true)} />
 
-      {/* Problem */}
-      <section className="section section-dark" id="problem">
-        <div className="container">
-          <div className="section-header">
-            <div className="section-label">The Problem</div>
-            <h2 className="section-title">AI Optimization Shouldn’t Be This Hard.</h2>
-            <p className="section-desc">
-              Performance waits. Budgets burn. Innovation stalls.
-            </p>
-          </div>
+      <ProductCarousel />
 
-          <div className="problem-grid">
-            <div className="problem-card">
-              <div className="problem-icon-wrapper">
-                <Clock size={24} color="#f97316" />
-              </div>
-              <h3>Manual Workflows</h3>
-              <p>
-                Every new model, hardware change, or edge deployment restarts a 3–6 month optimization cycle. Slow, error-prone, and impossible to scale.
-              </p>
-          </div>
+      <Why />
 
-            <div className="problem-card">
-              <div className="problem-icon-wrapper">
-                <Hash size={24} color="#f97316" />
-              </div>
-              <h3>Billions of Configurations</h3>
-              <p>
-                10⁹+ parameter combinations across hardware, software, and models. No human team can navigate this complexity at the speed AI demands.
-              </p>
-        </div>
+      <Enable />
 
-            <div className="problem-card">
-              <div className="problem-icon-wrapper">
-                <DollarSign size={24} color="#f97316" />
-              </div>
-              <h3>Wasted Infrastructure Spend</h3>
-              <p>
-                Industry average GPU utilization sits at just 35–55%. Millions in hardware investment underperforms because optimization is an afterthought.
-              </p>
-          </div>
+      <Resources />
 
-            <div className="problem-card">
-              <div className="problem-icon-wrapper">
-                <Rocket size={24} color="#f97316" />
-              </div>
-              <h3>Delayed Deployments</h3>
-              <p>
-                Hardware transitions and new model rollouts stall for weeks while teams manually tune configurations—putting revenue and product timelines at risk.
-              </p>
-            </div>
-              </div>
-              </div>
-      </section>
+      <CTA onRequestDemo={() => setIsModalOpen(true)} />
 
-      {/* Solution */}
-      <section className="section" id="solution">
-        <div className="container">
-          <div className="solution-layout">
-            <div className="solution-content">
-              <div className="section-label">The Solution</div>
-              <h2>The AI Agent That Optimizes The Work.</h2>
-              <p>
-                PrimaLabs delivers autonomous optimization of AI infrastructure across any hardware, ensuring your organization achieves peak GPU efficiency and maximum deployment velocity.
-              </p>
-
-              <div className="feature-list">
-                <div className="feature-item">
-                  <div className="feature-check">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M20 6L9 17l-5-5"></path>
-                    </svg>
-              </div>
-                  <p>
-                    <strong>Self-Aware:</strong> Deeply understands your hardware, software, and workload patterns. Knows NVIDIA, AMD, Intel, edge devices—and how to get the most from each.
-                  </p>
-            </div>
-                <div className="feature-item">
-                  <div className="feature-check">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M20 6L9 17l-5-5"></path>
-                    </svg>
-          </div>
-                  <p>
-                    <strong>Self-Optimizing:</strong> Automatically navigates billions of configurations to find optimal settings. Balances cost, latency, and throughput simultaneously.
-                  </p>
-          </div>
-                <div className="feature-item">
-                  <div className="feature-check">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M20 6L9 17l-5-5"></path>
-                    </svg>
-        </div>
-                  <p>
-                    <strong>Self-Improving:</strong> Gets smarter with every run. Learns from every deployment. Transfers knowledge across your entire infrastructure.
-                  </p>
-                </div>
-              </div>
-              <div style={{ marginTop: "1.5rem" }}>
-                <button onClick={() => setIsModalOpen(true)} className="btn btn-primary">
-                  Request a Demo
-                </button>
-              </div>
-          </div>
-
-            <div className="solution-visual">
-              <div className="loop-diagram">
-                <div className="loop-step active">
-                  <div className="loop-num">1</div>
-                  <div className="loop-text">
-                    <strong>Self-Aware</strong>
-                    <span>Profiles hardware, software & workloads</span>
-            </div>
-          </div>
-                <div className="loop-arrow">↓</div>
-                <div className="loop-step active">
-                  <div className="loop-num">2</div>
-                  <div className="loop-text">
-                    <strong>Self-Optimizing</strong>
-                    <span>Searches billions of configurations automatically</span>
-        </div>
-                </div>
-                <div className="loop-arrow">↓</div>
-                <div className="loop-step active">
-                  <div className="loop-num">3</div>
-                  <div className="loop-text">
-                    <strong>Self-Improving</strong>
-                    <span>Learns from every run, transfers knowledge</span>
-                  </div>
-                </div>
-              </div>
-              <div className="loop-badge">
-                <span>♾️ Continuous Autonomous Loop</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Product Feature Carousel */}
-      <section className="section" id="product" aria-label="Product features">
-        <div className="container">
-          <div className="section-header">
-            <div className="section-label">Product</div>
-            <h2 className="section-title">Your All-in-One AI Optimization Platform</h2>
-            <p className="section-desc">
-              Autonomous benchmarking, tuning, monitoring and cross-silicon portability—packaged as a single platform.
-            </p>
-          </div>
-
-          <div
-            className="carousel"
-            style={{ display: "flex", gap: "1rem", overflowX: "auto", padding: "1.5rem 0" }}
-            ref={(el) => (window.primaCarousel = el)}
-            onMouseEnter={() => (window._primaPaused = true)}
-            onMouseLeave={() => (window._primaPaused = false)}
-          >
-            {[
-              ["Benchmarking & Profiling","Automated performance benchmarking across your entire AI stack. Profile models, hardware, and configurations without manual setup."],
-              ["Config Tuning & Optimization","Autonomous navigation of billions of parameter combinations to find optimal configurations in days, not months."],
-              ["Monitoring & Reporting","Real-time performance monitoring with instant alerts for regressions and utilization drops."],
-              ["Performance Regression Detection","Continuous detection of regressions with automated root-cause analysis and remediations."],
-              ["Hardware Portability Engine","Optimize across NVIDIA, AMD, Cerebras and emerging architectures—no vendor lock-in."],
-              ["AI Communication Center","Centralized hub for optimization status, deployment updates, and stakeholder notifications."],
-              ["Self-Improving Knowledge Graph","Proprietary intelligence that compounds with every optimization run across customers and hardware."],
-              ["ROI & Savings Dashboard","Track GPU cost savings, deployment acceleration, and engineering time recovered in real time."]
-            ].map((c, i) => {
-              const icons = [Building2, Zap, Rocket, Clock, Hash, DollarSign, Moon, Sun];
-              const IconComp = icons[i % icons.length];
-              return (
-                <div key={i} className="result-card" style={{ minWidth: 260, flex: "0 0 auto" }}>
-                  <div className="result-icon-wrapper">
-                    {React.createElement(IconComp, { size: 28, color: "#f97316" })}
-                  </div>
-                  <h3 style={{ marginTop: 8 }}>{c[0]}</h3>
-                  <p style={{ marginTop: 8 }}>{c[1]}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Why PrimaLabs */}
-      <section className="section" id="why">
-        <div className="container">
-          <div className="section-header">
-            <div className="section-label">Why PrimaLabs</div>
-            <h2 className="section-title">Legacy tools monitor performance. PrimaLabs optimizes it.</h2>
-            <p className="section-desc">
-              Bring PrimaLabs AI Performance Engineering to your existing team and 10× their productivity and output.
-            </p>
-          </div>
-
-          <div className="results-grid" style={{ marginBottom: "2rem" }}>
-            <div className="result-card">
-              <div className="result-value">65K+</div>
-              <h3>Scale</h3>
-              <p>Proven at 65K+ GPUs.</p>
-            </div>
-            <div className="result-card">
-              <div className="result-value">10–100x</div>
-              <h3>Speed</h3>
-              <p>10–100× faster tuning and deployment.</p>
-            </div>
-            <div className="result-card">
-              <div className="result-value">Self-Learning</div>
-              <h3>Intelligence</h3>
-              <p>Self-improving with every run—compounding optimizations across deployments.</p>
-            </div>
-          </div>
-
-          <div className="quote-block">
-            <p>
-              Bring PrimaLabs into your stack—not to replace your engineers, but to magnify their impact. Don’t rip and replace—own your optimization process.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Enable Your Team */}
-      <section className="section section-dark" id="enable">
-        <div className="container" style={{ textAlign: "center" }}>
-          <h2 className="section-title">Enable Your Team. Make Them AI-Powered.</h2>
-          <p className="section-desc" style={{ marginTop: 8 }}>
-            Your ML engineers and infrastructure teams know the models, hardware, and deployment requirements better than anyone. PrimaLabs takes the optimization grind off their plate while keeping their expertise at the center.
-          </p>
-        </div>
-      </section>
-
-      {/* Results */}
-      <section className="section section-dark" id="resources">
-        <div className="container">
-          <div className="section-header">
-            <div className="section-label">Proven Results</div>
-            <h2 className="section-title">Validated at Exascale</h2>
-            <p className="section-desc">
-              Technology proven on the world's most powerful supercomputers—now available for enterprise AI.
-            </p>
-          </div>
-
-          <div className="results-grid">
-            <div className="result-card">
-              <div className="result-icon-wrapper">
-                <Building2 size={28} color="#f97316" />
-              </div>
-              <div className="result-value">65,000+</div>
-              <h3>GPUs Validated</h3>
-              <p>
-                Simultaneously optimized on Frontier supercomputer—65× larger than typical enterprise clusters.
-              </p>
-          </div>
-
-            <div className="result-card">
-              <div className="result-icon-wrapper">
-                <Zap size={28} color="#f97316" />
-              </div>
-              <div className="result-value">87%</div>
-              <h3>GPU Efficiency</h3>
-              <p>
-                Achieved on 175B parameter LLM vs. 70-75% industry baseline. Translates to millions in annual savings.
-              </p>
-          </div>
-
-            <div className="result-card">
-              <div className="result-icon-wrapper">
-                <Rocket size={28} color="#f97316" />
-              </div>
-              <div className="result-value">10×</div>
-              <h3>Faster Deployment</h3>
-              <p>
-                Days instead of months. $200K-$500K engineering cost savings from eliminating manual tuning.
-              </p>
-              </div>
-              </div>
-
-          <div className="proof-grid" style={{ marginTop: "2rem" }}>
-            <div className="proof-card">
-              <h3>Case Studies</h3>
-              <div className="proof-list">
-                <div className="proof-item">
-                  <strong>AMD Frontier:</strong> 87% efficiency for 175B LLM across 3,072 GPUs. $6.5M-$26M annual savings.
-              </div>
-                <div className="proof-item">
-                  <strong>NVIDIA DGX:</strong> 10× faster deployment, $500K engineering savings from automation.
-          </div>
-                <div className="proof-item">
-                  <strong>Edge (NVIDIA Orin):</strong> 35% latency reduction, 2.1× power efficiency.
-        </div>
-    </div>
-            </div>
-
-            <div className="proof-card">
-              <h3>Recognition</h3>
-              <div className="proof-list">
-                <div className="proof-item">
-                  <strong>Gordon Bell Prize Finalist</strong> — 2024 & 2025
-    </div>
-                <div className="proof-item">
-                  <strong>R&D 100 Award Winner</strong> — 2025
-  </div>
-                <div className="proof-item">
-                  <strong>30+ peer-reviewed publications</strong> on core technology
-  </div>
-                <div className="proof-item">
-                  <strong>$50M+ DOE-funded research</strong> over 10+ years
-    </div>
-  </div>
-  </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA + Newsletter */}
-      <section className="cta" id="contact">
-        <div className="cta-bg"></div>
-        <div className="cta-content">
-          <h2>AI Performance Engineering Starts Here.</h2>
-          <p>
-            Be among the first to deploy AI infrastructure optimization that actually works.
-          </p>
-          <div className="cta-actions" style={{ justifyContent: "center", gap: "1rem" }}>
-            <button onClick={() => setIsModalOpen(true)} className="btn btn-primary btn-large">
-              Request a Demo
-              <ArrowRight size={16} />
-            </button>
-            <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="form-input"
-                style={{ minWidth: 260 }}
-              />
-              <button className="btn btn-ghost" style={{ padding: "0.7rem 1rem" }}>
-                Subscribe
-            </button>
-            </div>
-          </div>
-          <div style={{ marginTop: "1rem", color: "var(--text-secondary)" }}>
-            Contact: <a href="mailto:hello@primalabs.ai">hello@primalabs.ai</a>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA bar above footer */}
-      <section className="section" style={{ padding: "2rem" }}>
-        <div className="container" style={{ display: "flex", gap: "1rem", alignItems: "center", justifyContent: "space-between" }}>
-          <div>
-            <strong>Stay informed.</strong>
-            <div style={{ color: "var(--text-secondary)" }}>Subscribe to our newsletter for product updates and case studies.</div>
-          </div>
-          <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-            <input type="email" className="form-input" placeholder="Your email" />
-            <button className="btn btn-primary">Subscribe to our Newsletter</button>
-      </div>
-      </div>
-      </section>
-
-      {/* Footer */}
-      <footer>
-        <div className="footer-content">
-          <div className="footer-links">
-            <Link to="/terms">Terms & Conditions</Link>
-            <Link to="/privacy">Privacy Policy</Link>
-            <a href="mailto:hello@primalabs.ai">hello@primalabs.ai</a>
-    </div>
-          <div className="footer-copy">© 2026 PrimaLabs.AI</div>
-  </div>
-      </footer>
+      <Footer />
 
       {/* Request Demo Modal */}
       {isModalOpen && (
